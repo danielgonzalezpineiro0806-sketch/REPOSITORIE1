@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Guerrero</title>
-<meta name="claude:search" content="App diaria de entrenamiento y fe con estética de cartel de MMA: plan por fases hasta la vuelta con modo rodilla y objetivos, sombra guiada por voz con combinaciones, temporizador de asaltos con campana, tests de reflejos, ejercicios de derribo y rodilla al suelo para la doble pierna, y plan semanal. La pestaña Blindaje trae rutinas guiadas para fortalecer cuello, nudillos y muñecas con niveles. Otra pestaña lleva la vida cristiana: contador de días limpio con cinturones, botón de emergencia ante la tentación, Proverbios del día, oración guiada y hábitos de disciplina. Fondo negro, rojo sangre, malla de jaula octogonal y cruces.">
+<meta name="claude:search" content="App diaria de entrenamiento y fe con estética de cartel de MMA: plan por fases hasta la vuelta, etapas de recuperación de la rodilla tras operarse el cruzado con test de salto y lista para el alta, objetivos, sombra guiada por voz con combinaciones, temporizador de asaltos con campana, tests de reflejos, ejercicios de derribo y rodilla al suelo para la doble pierna, y plan semanal. La pestaña Blindaje trae rutinas guiadas para fortalecer cuello, nudillos y muñecas con niveles. Otra pestaña lleva la vida cristiana: contador de días limpio con cinturones, botón de emergencia ante la tentación, Proverbios del día, oración guiada y hábitos de disciplina. Fondo negro, rojo sangre, malla de jaula octogonal y cruces.">
 <meta name="theme-color" content="#0b0b0d">
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -290,6 +290,26 @@ textarea{min-height:110px;resize:vertical;font-size:14px}
 .goal .gs{font-size:14px;color:var(--mute)}
 .warn{display:flex;gap:10px;align-items:flex-start;margin-top:14px;padding:12px 14px;border-radius:12px;background:#2a1512;border:1px solid #6a241c;font-size:15px;line-height:1.4}
 .warn svg{color:var(--redt);margin-top:1px}
+.kop{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.kop div{margin-right:auto}
+.kop b{display:block;font:400 30px/1 var(--fd);text-transform:uppercase}
+.kop span{font:600 15px var(--fc);color:var(--mute)}
+.kop .btn{flex:none;padding:0 14px}
+.kst{display:grid;gap:6px;margin:12px 0}
+.kst button{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:9px 12px;border-radius:12px;background:var(--s2);border:1px solid var(--line);color:var(--mute)}
+.kst button>i{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font:400 18px var(--fd);font-style:normal;background:#26262c;color:var(--mute)}
+.kst button>i svg{width:18px;height:18px;stroke-width:3}
+.kst b{display:block;font:400 19px/1.1 var(--fd);text-transform:uppercase}
+.kst small{display:block;font:600 14px var(--fc);color:var(--mute)}
+.kst .pa{color:var(--ink)}
+.kst .pa>i{background:#3a1a17;color:var(--redt)}
+.kst .on{background:var(--red);border-color:var(--red);color:#fff}
+.kst .on>i{background:#fff;color:var(--red)}
+.kst .on small{color:#ffd9d4}
+.hh{display:flex;gap:12px;align-items:baseline;padding:9px 0;border-top:1px solid var(--line);font:600 16px var(--fc)}
+.hh span:first-child{color:var(--mute);min-width:64px}
+.hh b{margin-left:auto;font:400 20px var(--fd);color:var(--redt)}
+.hh b.ok{color:var(--ink)}
 /* Blindaje */
 .fist{width:100%;height:auto;display:block;filter:drop-shadow(0 10px 18px #0009)}
 .fist .fl{font:700 23px var(--fc);fill:#ff6f61}
@@ -463,8 +483,8 @@ const DR = [
  {id:'bc', cat:'blindaje', n:'Blindaje de cuello', dose:'Rutina guiada', min:8, hide:true, how:[], cues:[]},
  {id:'bn', cat:'blindaje', n:'Blindaje de nudillos', dose:'Rutina guiada', min:6, hide:true, how:[], cues:[]},
  {id:'bm', cat:'blindaje', n:'Blindaje de muñecas', dose:'Rutina guiada', min:8, hide:true, how:[], cues:[]},
- {id:'sa', cat:'sombra', n:'Cinco asaltos de manos', dose:'5 asaltos de 3 min con voz: puños y defensa', min:20, shadow:{rounds:5,work:180,rest:60,focus:'mix'},
-  how:['Como un combate de verdad: cinco asaltos con la voz cantando combinaciones de puños y defensas.','Ritmo constante: el último asalto, igual de limpio que el primero.','Entre asaltos, respira por la nariz y visualiza el siguiente.'],
+ {id:'sa', cat:'sombra', n:'Cinco asaltos de pie', dose:'5 asaltos de 3 min con voz', min:20, shadow:{rounds:5,work:180,rest:60,focus:'mix'},
+  how:['Como un combate de verdad: cinco asaltos con la voz cantando combinaciones y defensas.','Ritmo constante: el último asalto, igual de limpio que el primero.','Entre asaltos, respira por la nariz y visualiza el siguiente.'],
   cues:['Las manos siempre vuelven a la cara','Cabeza en movimiento','Cardio sin castigar la rodilla']},
  {id:'mh', cat:'reflejos', n:'Atrapa la pelota que cae', dose:'3 asaltos de 1 min', min:4, t:{r:3,w:60,s:30},
   how:['Sujeta una pelota de tenis a la altura del hombro, suéltala y atrápala antes de que toque el suelo, con la palma hacia abajo.','Alterna manos. Luego suéltala desde más abajo: menos tiempo para reaccionar.','Si tienes con quién, que la suelte él sin avisar delante de tu mano.'],
@@ -481,9 +501,18 @@ const DR = [
  {id:'mvs', cat:'movilidad', n:'Movilidad sin cargar la rodilla', dose:'8 minutos de pie', min:8, t:{r:4,w:105,s:15},
   how:['Círculos de hombros y brazos, adelante y atrás.','Gato y camello de pie: manos en los muslos, arquea y redondea la espalda.','Rotaciones de tronco, despacio.','Cuello y muñecas suaves. Nada que moleste en la rodilla.'],
   cues:['Respira largo','Movimiento, no fuerza']},
- {id:'rh', cat:'movilidad', n:'Rehabilitación de rodilla', dose:'Lo que te mande el fisio o el médico', min:15, hide:true,
-  how:['Haz los ejercicios que te haya pautado tu fisio o tu médico. Esta app no los sustituye.','Si hoy no te toca, márcalo igual: descansar también forma parte del plan.'],
+ {id:'rh', cat:'movilidad', n:'Rodilla: rutina del fisio', dose:'Lo que te mande el fisio o el médico', min:15, hide:true,
+  how:['Haz los ejercicios que te haya pautado tu fisio o tu médico. Esta app no los sustituye.','Si ya no tienes rutina del fisio, haz «Fuerza de pierna a una pierna» de la biblioteca.','Si hoy no te toca, márcalo igual: descansar también forma parte del plan.'],
   cues:['Constancia antes que intensidad','Si hay dolor agudo, para y consulta']},
+ {id:'fp', cat:'fuerza', n:'Fuerza de pierna a una pierna', dose:'3 vueltas: 8 búlgaras, 8 peso muerto y 10 bajadas por pierna', min:15,
+  how:['Sentadilla búlgara: pie de atrás sobre una silla o el sofá. Baja recto y sube empujando con el talón de delante. 8 por pierna.','Peso muerto a una pierna: de pie sobre una pierna, lleva la cadera atrás y baja el tronco con la espalda recta hasta notar el isquio. 8 por pierna; con una mochila cargada si es fácil.','Bajada del escalón: de pie en un escalón, baja el talón de la otra pierna hasta rozar el suelo en 3 segundos y sube. 10 por pierna.','Termina con 3 series de 10 puentes a una pierna con el talón en el sofá: los isquios protegen el ligamento cruzado.'],
+  cues:['La rodilla apunta al pie, nunca hacia dentro','Empieza siempre por la pierna operada','Lento al bajar','Una serie extra para la pierna operada']},
+ {id:'at', cat:'pies', n:'Aterrizajes y control de rodilla', dose:'3 series de 5 de cada salto', min:8,
+  how:['Salto vertical con las dos piernas y aterriza en silencio: cadera atrás, rodillas flexionadas y alineadas con los pies. Aguanta 2 segundos.','Salto hacia delante y clava la caída, igual de quieto.','Patinador: salto lateral de una pierna a la otra y aguanta 2 segundos sobre la pierna que cae.','Cuando los domines sin que la rodilla se vaya hacia dentro: saltos hacia delante a una pierna, aguantando la caída.'],
+  cues:['Aterriza en silencio','Rodilla sobre el pie, nunca hacia dentro','Calidad antes que altura','Si la rodilla se hincha al día siguiente, baja el volumen']},
+ {id:'ag', cat:'pies', n:'Agilidad progresiva', dose:'4 asaltos de 1 min', min:6, t:{r:4,w:60,s:45},
+  how:['Pies rápidos: en guardia, pasos muy cortos en el sitio a tope 10 segundos y para en seco.','Adelante y atrás: pon dos objetos a 3 metros y ve de uno a otro en guardia, sin cruzar los pies.','Lateral: lo mismo de lado, como si cortaras el ring.','Cuando todo eso vaya bien, cambios de dirección: toca el objeto, frena bajando la cadera y sal hacia otro lado. Primero al 50 % y más rápido cada semana.'],
+  cues:['Frena con la cadera y la pierna entera, no solo con la rodilla','Rodilla sobre el pie','Pasos cortos y rápidos','Las manos siempre arriba']},
  {id:'tl', cat:'sombra', n:'Asaltos libres', dose:'Temporizador con campana, sin voz', min:9, t:{r:3,w:180,s:60}, hide:true, how:[], cues:[]},
  {id:'cn', cat:'lucha', n:'Cambio de nivel', dose:'3 series de 10', min:4,
   how:['Desde tu guardia, flexiona las rodillas y baja la cadera de golpe, sin inclinar la espalda.','Cabeza arriba, mirando al pecho del rival imaginario. Codos pegados, manos delante.','Sube a la guardia al instante. Es un gesto corto y explosivo.'],
@@ -534,9 +563,33 @@ const DR = [
 ];
 const D = Object.fromEntries(DR.map(d => [d.id, d]));
 const SOMBRA = new Set(['sl','sv','sm','ed','tl','sa']);
-// Ejercicios que cargan la rodilla: fuera del plan mientras el modo rodilla esté activo
-const KNEE = new Set(['sm','cn','rd','pc','dp','ge','sp','lt','pa','cb','bs','mv']);
-const KNEE_BAD = new Set(['baja','media','alta','frontal','rodilla','doble','simple','sprawl','arriba','nivel','chequea','cambio','pivota']);
+// Rodilla (LCA y menisco): etapa desde la que vuelve cada ejercicio (1 a 3; 4 es el alta)
+const KST = [
+ ['Protección','Hasta los 6 meses','Sin patadas, saltos, pivotes ni rodilla al suelo. Trabajas manos, reflejos, blindaje y técnica con la cabeza.'],
+ ['Agilidad','De 6 a 8 meses','Vuelven los pies, la agilidad, los aterrizajes, la comba suave, las patadas técnicas al 50 % y los cambios de nivel hasta media sentadilla, con fuerza a una pierna dos días por semana. Todavía nada de rodilla al suelo, sprawl ni derribos completos.'],
+ ['Contacto','De 8 a 10 meses','Vuelven la rodilla al suelo, la doble pierna, el sprawl y la levantada técnica: al 50 % y sobre colchoneta, subiendo cada semana si la rodilla no se hincha al día siguiente.'],
+ ['Alta','Desde los 9 meses y con el visto bueno','Plan completo. Dos días por semana sale la prevención de rodilla: el riesgo de volver a romperse es más alto en los dos primeros años.']
+];
+const KMIN = {cn:2, pa:2, cb:2, mv:2, at:2, ag:2, sm:3, rd:3, pc:3, dp:3, ge:3, sp:3, lt:3, bs:3};
+const kOk = id => (KMIN[id] || 1) <= db.kst;
+const KW2 = {cn:'Etapa 2: cambio de nivel solo hasta media sentadilla y sin apoyar la rodilla.', pa:'Etapa 2: pivotes suaves y a ritmo controlado. Los cambios de dirección bruscos llegan en la etapa 3.', cb:'Etapa 2: saltos bajos a dos pies. Empieza con 2 asaltos de 2 minutos y sube si la rodilla no se hincha al día siguiente.', mv:'Etapa 2: sin forzar la sentadilla profunda ni la postura 90/90 si molestan.', at:'Etapa 2: empieza con los saltos a dos piernas. Los de una pierna, cuando el fisio te deje.', ag:'Etapa 2: empieza por adelante, atrás y lateral. Los cambios de dirección, al 50 % y subiendo cada semana.'};
+const KNEE_BAD = {1: new Set(['baja','media','alta','frontal','rodilla','doble','simple','sprawl','arriba','nivel','chequea','cambio','pivota']), 2: new Set(['doble','simple','sprawl','arriba','nivel'])};
+const opMonths = () => db.op ? (parse(TODAY) - parse(db.op)) / DAYMS / 30.44 : null;
+const fmtM = m => String(Math.round(m * 2) / 2).replace('.', ',');
+const kSug = () => { const m = opMonths(); return m == null ? null : m < 6 ? 1 : m < 8 ? 2 : 3; };
+const lastHop = () => { const h = db.hop[db.hop.length - 1]; return h ? Math.round(h.o / h.s * 100) : null; };
+const RTS = [
+ ['mes','9 meses o más desde la operación',1],
+ ['hop','Salto a una pierna al 90 % o más de la otra',1],
+ ['hin','La rodilla no se hincha al día siguiente de entrenar'],
+ ['rom','Estira y dobla del todo, igual que la otra'],
+ ['fza','Fuerza de cuádriceps e isquios al 90 % o más de la otra pierna (te la mide el fisio)'],
+ ['dir','Cambios de dirección y pivotes a tope, sin dolor ni miedo'],
+ ['e3','Etapa 3 completa sin molestias'],
+ ['vb','Visto bueno de tu médico o fisio']
+];
+const rtsOk = id => id === 'mes' ? (opMonths() || 0) >= 9 : id === 'hop' ? (lastHop() || 0) >= 90 : !!db.rts[id];
+const rtsCount = () => [RTS.filter(x => rtsOk(x[0])).length, RTS.length];
 const PLAN = [
  {n:'Descanso activo', d:['mv','sl','vi']},
  {n:'Técnica y derribos', d:['sl','cn','rd','dp','sp']},
@@ -595,7 +648,25 @@ const PLAN_K = [
  {n:'Velocidad y reflejos', d:['rs','mh','rb','sv','rf']},
  {n:'Asalto de manos', d:['sa','pt','fe']}
 ];
-const planOf = dow => (db.knee ? PLAN_K : PLAN)[dow];
+const PLAN_2 = [
+ {n:'Descanso activo', d:['mvs','sl','vd']},
+ {n:'Técnica y pierna', d:['sl','sv','cn','fp']},
+ {n:'Reflejos y pies', d:['rs','rf','ag','ed','mh']},
+ {n:'Combos y saltos', d:['sv','rb','at','fe','co']},
+ {n:'Lucha de pie', d:['cn','mdp','fp','vd']},
+ {n:'Velocidad y agilidad', d:['rs','rb','ag','cb','rf']},
+ {n:'Asalto de pie', d:['sa','at','pt']}
+];
+const PLAN_3 = [
+ {n:'Descanso activo', d:['mv','sl','vi']},
+ {n:'Técnica y derribos', d:['sl','cn','rd','dp','fp']},
+ {n:'Reflejos y pies', d:['rs','rf','pa','ed','ag']},
+ {n:'Combos y saltos', d:['sv','rb','at','fe','co']},
+ {n:'Lucha', d:['cn','pc','ge','sp','lt']},
+ {n:'Velocidad y reflejos', d:['rs','rb','sv','rf','cb']},
+ {n:'Asalto MMA', d:['sm','fp']}
+];
+const planOf = dow => [null, PLAN_K, PLAN_2, PLAN_3, PLAN][db.kst][dow];
 const PHASES = [['Cimientos','Técnica lenta y perfecta, y la base de cuello, nudillos y muñecas. Sombra en nivel básico.','b'],['Volumen','Más volumen: sombra en nivel medio, ráfagas y reflejos a diario.','m'],['Afilado','Velocidad y precisión: nivel avanzado, asaltos largos y tus mejores marcas.','p']];
 function phase() {
  if (!db.back) return null;
@@ -733,7 +804,7 @@ const PRAY = {
 /* ---------- Datos ---------- */
 const KEY = 'guerrero.v1';
 const blank = () => ({v:1, t:0, days:{}, pure:{start:null, best:0, falls:[], wins:[]}, habits:HDEF.slice(), custom:[], reasons:[], rx:[],
- shadow:{mode:'kick', lvl:'m', rounds:3, work:180, rest:60, focus:'mix', voice:true}, back:null, knee:true});
+ shadow:{mode:'kick', lvl:'m', rounds:3, work:180, rest:60, focus:'mix', voice:true}, back:null, op:null, kst:2, hop:[], rts:{}});
 function fix(o) {
  const b = blank(); if (!o || typeof o !== 'object') return b;
  const r = Object.assign(b, o);
@@ -742,6 +813,11 @@ function fix(o) {
  if (!r.days || typeof r.days !== 'object') r.days = {};
  for (const k of ['habits','custom','reasons','rx']) if (!Array.isArray(r[k])) r[k] = b[k];
  for (const k of ['falls','wins']) if (!Array.isArray(r.pure[k])) r.pure[k] = [];
+ if (typeof o.knee === 'boolean' && o.kst == null) r.kst = o.knee ? 2 : 4;
+ delete r.knee;
+ if (![1, 2, 3, 4].includes(r.kst)) r.kst = 2;
+ if (!Array.isArray(r.hop)) r.hop = [];
+ if (!r.rts || typeof r.rts !== 'object') r.rts = {};
  return r;
 }
 function loadLocal() { try { const s = localStorage.getItem(KEY); if (s) return fix(JSON.parse(s)); } catch (e) {} return blank(); }
@@ -821,7 +897,10 @@ function itemsFor(d) {
  const sm = sombraMin(r);
  out.push({g:'c', id:'min', n:'Mínimo diario: 3 min de sombra', meta: (s => Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'))(Math.floor(sm * 60)) + ' de 3:00 hechos', done: sm >= 3, auto:1, i:'i-glove'});
  planOf(dow).d.forEach(id => out.push({g:'c', id, n:D[id].n, meta:D[id].dose, done:!!r.c[id], drill:1, i:CAT[D[id].cat][1]}));
- if (db.knee) out.push({g:'c', id:'rh', n:D.rh.n, meta:D.rh.dose, done:!!r.c.rh, drill:1, i:'i-shield'});
+ const pd = planOf(dow).d;
+ if (db.kst < 4 && !pd.includes('fp')) out.push({g:'c', id:'rh', n:D.rh.n, meta:D.rh.dose, done:!!r.c.rh, drill:1, i:'i-shield'});
+ const pv = db.kst === 4 && db.op ? (dow === 1 ? 'at' : dow === 4 ? 'fp' : null) : null;
+ if (pv && !pd.includes(pv)) out.push({g:'c', id:pv, n:D[pv].n, meta:'Prevención de rodilla · ' + D[pv].dose, done:!!r.c[pv], drill:1, i:'i-shield'});
  const bp = BPLAN[dow];
  if (bp) out.push({g:'b', id:BL[bp].id, n:'Blindaje de ' + BL[bp].n.toLowerCase(), meta:'Nivel ' + blLvl(bp).l + ' · unos ' + blMin(bp) + ' min guiados', done:!!r.c[BL[bp].id], bl:bp, i:'i-fist'});
  FAITH.forEach(f => out.push({g:'f', id:f.id, n: f.id === 'pr' ? 'Proverbios ' + chap(d) : f.n, meta: f.id === 'pr' ? 'El capítulo del día' : '', done:!!r.f[f.id], i:f.i}));
@@ -1024,7 +1103,8 @@ function renderBl() {
 }
 function goals() {
  const sim = db.rx.filter(x => x.k === 'simple' && x.avg), fin = db.rx.filter(x => x.k === 'finta');
- const out = [];
+ const out = [], lh = lastHop();
+ if (db.kst < 4 || db.op) out.push({n:'Rodilla', g:'Pierna operada al 90 % en el test de salto a una pierna', v: lh != null ? lh + ' %' : '—', p: lh != null ? lh / 90 : 0});
  if (sim.length) { const base = sim[0].avg, tgt = Math.round(base * .85), cur = Math.min(...sim.map(x => x.avg)); out.push({n:'Reflejos', g:`Bajar tu media de reacción de ${base} a ${tgt} ms`, v:cur + ' ms', p: base > tgt ? (base - cur) / (base - tgt) : 1}); }
  else out.push({n:'Reflejos', g:'Bajar tu media de reacción un 15 %. Haz el primer test para fijar tu punto de partida', v:'—', p:0});
  const acc = fin.length ? fin[fin.length - 1].acc : null;
@@ -1033,6 +1113,18 @@ function goals() {
  const ro = Object.values(db.days).reduce((a, x) => a + (x.ro || 0), 0);
  out.push({n:'Técnica', g:'200 asaltos de sombra antes de volver', v:Math.min(ro, 200) + ' de 200', p:ro / 200});
  return out.map(x => Object.assign(x, {p: Math.max(0, Math.min(1, x.p))}));
+}
+function kneePanel() {
+ const m = opMonths(), sug = kSug(), lh = lastHop(), [rd, rt] = rtsCount();
+ const mb = m != null && db.back ? (parse(db.back) - parse(db.op)) / DAYMS / 30.44 : null;
+ return `<div class="panel">
+  ${m != null ? `<div class="kop"><div><b>${Math.floor(m)} ${plural(Math.floor(m), 'mes', 'meses')}</b><span>desde la operación${mb != null && mb > m ? ` · ${fmtM(mb)} al volver` : ''}</span></div><button class="btn ghost" data-a="op">Cambiar</button></div>`
+   : `<button class="back" data-a="op" style="margin:0 0 4px">${ico('i-cal')}<span>Pon la fecha de la operación</span></button>`}
+  ${sug && sug > db.kst && db.kst < 4 ? `<div class="warn" style="margin:0 0 8px">${ico('i-shield')}<span>Llevas ${Math.floor(m)} meses: si tu fisio lo ve bien, puedes pasar a la etapa ${sug}.</span></div><button class="btn red wide" data-a="kst" data-v="${sug}">Pasar a la etapa ${sug}</button>` : ''}
+  <div class="kst">${KST.map((x, k) => `<button class="${db.kst === k + 1 ? 'on' : db.kst > k + 1 ? 'pa' : ''}" data-a="kst" data-v="${k + 1}" aria-pressed="${db.kst === k + 1}"><i>${k < 3 ? k + 1 : ico('i-check')}</i><span><b>${k < 3 ? 'Etapa ' + (k + 1) + ' · ' : ''}${x[0]}</b><small>${x[1]}${sug === k + 1 && db.kst !== k + 1 ? ' · te toca' : ''}</small></span></button>`).join('')}</div>
+  <p style="margin:0;color:#d9d2c6">${KST[db.kst - 1][2]}</p>
+  <div class="row" style="margin-top:12px"><button class="btn ghost" data-a="hop">${ico('i-bolt')}Salto${lh != null ? ' · ' + lh + ' %' : ''}</button><button class="btn ghost" data-a="rts">${ico('i-check')}Alta · ${rd} de ${rt}</button></div>
+  <p class="note">La app no sustituye a tu fisio ni a tu médico: cambia de etapa solo con su visto bueno.</p></div>`;
 }
 function nextDrill() { const dow = parse(TODAY).getDay(), r = day(TODAY); return planOf(dow).d.find(id => !r.c[id]); }
 function renderCom() {
@@ -1043,20 +1135,18 @@ function renderCom() {
  const lib = DR.filter(d => !d.hide && (libCat === 'all' || d.cat === libCat));
  $('v-com').innerHTML = `<header class="hero hc"><div class="in">${brand()}
   <div class="poster"><div><span class="pk">${DOW[dow]} · plan de hoy</span><h1>${esc(pl.n)}</h1>
-   <span class="pm">${pl.d.length} ejercicios · unos ${mins} min${db.knee ? ' · sin cargar la rodilla' : ''}</span>
+   <span class="pm">${pl.d.length} ejercicios · unos ${mins} min${db.kst < 4 ? ' · rodilla en etapa ' + db.kst : ''}</span>
    <div class="segs">${pl.d.map(id => `<i class="${r.c[id] ? 'on' : ''}"></i>`).join('')}</div>
    ${nd ? `<button class="btn red" data-a="drill" data-id="${nd}">${ico('i-play')}${pl.d.some(id => r.c[id]) ? 'Seguir' : 'Empezar'}</button>` : `<button class="btn ghost" data-a="quick">${ico('i-check')}Sesión hecha · un asalto más</button>`}
   </div><div>${GLOVE}</div></div>${backBtn()}</div></header>
  <div class="in">
   <h2 class="sh">Tu vuelta${ph && ph.k < 4 ? ` <small>${ph.wk} ${plural(ph.wk, 'semana', 'semanas')}</small>` : ''}</h2>
   <div class="panel">${ph ? `<div class="phs">${PHASES.map((x, k) => `<div class="${ph.k === k + 1 ? 'on' : ph.k > k + 1 ? 'pa' : ''}"><b>Fase ${k + 1}</b><span>${x[0]}</span></div>`).join('')}</div><p style="margin:12px 0 0">${esc(ph.d)}</p>`
-   : `<p style="margin:0 0 12px">Pon la fecha de tu vuelta y el entrenamiento se reparte en tres fases: cimientos, construcción y afilado.</p><button class="btn red wide" data-a="back">${ico('i-cal')}Poner la fecha</button>`}</div>
+   : `<p style="margin:0 0 12px">Pon la fecha de tu vuelta y el entrenamiento se reparte en tres fases: cimientos, volumen y afilado.</p><button class="btn red wide" data-a="back">${ico('i-cal')}Poner la fecha</button>`}</div>
   <h2 class="sh">Objetivos para marzo</h2>
   <div class="panel">${goals().map(g => `<div class="goal"><div class="gt"><b>${esc(g.n)}</b><em>${esc(g.v)}</em></div><div class="gs">${esc(g.g)}</div><div class="lvl"><i style="width:${Math.round(g.p * 100)}%"></i></div></div>`).join('')}</div>
-  <h2 class="sh">Modo rodilla</h2>
-  <div class="panel"><div class="blh"><h3 style="font:400 22px var(--fd);text-transform:uppercase;margin-right:auto">${db.knee ? 'Protegiendo la rodilla' : 'Plan completo'}</h3><span class="tag${db.knee ? '' : ' ok'}">${db.knee ? 'Activado' : 'Desactivado'}</span></div>
-   <p style="margin:8px 0 12px;color:#d9d2c6">${db.knee ? 'El plan quita patadas, derribos con rodilla al suelo, sprawl, saltos y pivotes. Trabajas manos, reflejos, cuello, nudillos, muñecas y la técnica de lucha con la cabeza, y cada día sale tu rehabilitación. Haz siempre lo que te diga tu fisio o tu médico.' : 'Plan completo con patadas, derribos y saltos. Vuelve a activarlo si la rodilla protesta.'}</p>
-   <button class="btn ${db.knee ? 'ghost' : 'red'} wide" data-a="knee">${db.knee ? 'Ya tengo el alta del médico' : 'Activar el modo rodilla'}</button></div>
+  <h2 class="sh">Rodilla <small>LCA y menisco</small></h2>
+  ${kneePanel()}
   <h2 class="sh">Sesión de hoy <small>${pl.d.filter(id => r.c[id]).length} de ${pl.d.length}</small></h2>
   <div class="list">${itemsFor(TODAY).filter(i => i.g === 'c').map(itemRow).join('')}</div>
   <h2 class="sh">Herramientas</h2>
@@ -1075,7 +1165,7 @@ function renderCom() {
    <div><label>Duración del asalto</label><div class="chips">${[[60,'1 min'],[120,'2 min'],[180,'3 min'],[300,'5 min']].map(([v, t]) => chip('work', v, t)).join('')}</div></div>
    <div><label>Descanso</label><div class="chips">${[[30,'30 s'],[45,'45 s'],[60,'1 min']].map(([v, t]) => chip('rest', v, t)).join('')}</div></div>
    <div><label>Voz</label><div class="chips">${chip('voice', true, 'Con voz')}${chip('voice', false, 'Solo texto')}</div></div>
-   ${db.knee ? `<p class="note" style="margin:0">Modo rodilla: la voz solo canta puños y defensas de tronco, sin patadas, rodillas ni derribos.</p>` : ''}
+   ${db.kst < 4 ? `<p class="note" style="margin:0">${['', 'Rodilla en etapa 1: la voz solo canta puños y defensas de tronco, sin patadas, rodillas ni derribos.', 'Rodilla en etapa 2: la voz canta patadas (hazlas al 50 %, sin potencia), pero no derribos ni sprawl.', 'Rodilla en etapa 3: derribos y sprawl al 50 % y sobre colchoneta. Sube poco a poco.'][db.kst]}</p>` : ''}
    <button class="btn red wide" data-a="shadowGo">${ico('i-play')}Empezar sombra</button>
   </div>
   <h2 class="sh">La semana</h2>
@@ -1084,7 +1174,7 @@ function renderCom() {
   <div class="list">${planOf(sel).d.map(id => itemRow({g:'c', id, n:D[id].n, meta:D[id].dose, done: sel === dow && !!r.c[id], drill:1, i:CAT[D[id].cat][1]})).join('')}</div>
   <h2 class="sh">Biblioteca <small>${lib.length} ejercicios</small></h2>
   <div class="chips"><button class="chip${libCat === 'all' ? ' on' : ''}" data-a="cat" data-k="all">Todo</button>${Object.entries(CAT).map(([k, v]) => `<button class="chip${libCat === k ? ' on' : ''}" data-a="cat" data-k="${k}">${v[0]}</button>`).join('')}</div>
-  <div class="list" style="margin-top:10px">${lib.map(d => itemRow({g:'c', id:d.id, n:d.n, meta:(db.knee && KNEE.has(d.id) ? 'Tras el alta de la rodilla · ' : CAT[d.cat][0] + ' · ') + d.dose, done:!!r.c[d.id], drill:1, i:CAT[d.cat][1]})).join('')}</div>
+  <div class="list" style="margin-top:10px">${lib.map(d => itemRow({g:'c', id:d.id, n:d.n, meta:(!kOk(d.id) ? 'Rodilla: desde la etapa ' + KMIN[d.id] + ' · ' : CAT[d.cat][0] + ' · ') + d.dose, done:!!r.c[d.id], drill:1, i:CAT[d.cat][1]})).join('')}</div>
   <h2 class="sh">Números de combo</h2>
   <div class="legend">${LEG.map(([n, t]) => `<div class="lg"><b>${n}</b><span>${t}</span></div>`).join('')}</div>
   <div class="words">${WORDS.map(([a, b]) => `<div><b>${a}</b><span>${b}</span></div>`).join('')}</div>
@@ -1204,7 +1294,10 @@ function drillSheet(id) {
  if (d.rx) main = `<button class="btn red wide" data-a="rx" data-k="${d.rx}">${ico('i-bolt')}Hacer el test</button>`;
  else if (d.shadow) main = `<button class="btn red wide" data-a="drillGo" data-id="${id}">${ico('i-play')}Empezar con voz</button>`;
  else if (d.t) main = `<button class="btn red wide" data-a="drillGo" data-id="${id}">${ico('i-play')}Empezar temporizador · ${d.t.r} × ${mmss(d.t.w)}</button>`;
- const kw = !db.knee ? '' : KNEE.has(id) ? 'Modo rodilla: este ejercicio carga la rodilla. Déjalo para cuando tengas el alta del médico.' : SOMBRA.has(id) ? 'Modo rodilla: pasos cortos, sin pivotar fuerte ni patear. Si molesta, haz la sombra con los pies quietos.' : '';
+ const k = db.kst, kw = k === 4 ? '' : !kOk(id) ? `Rodilla en etapa ${k}: este ejercicio vuelve en la etapa ${KMIN[id]}. Repasa la técnica con la cabeza, pero no lo hagas todavía.`
+  : k === 3 && KMIN[id] === 3 ? 'Etapa 3: vuelve a este ejercicio al 50 % y sobre colchoneta. Sube cada semana si la rodilla no se hincha al día siguiente.'
+  : k === 2 && KW2[id] ? KW2[id]
+  : SOMBRA.has(id) ? ['', 'Etapa 1: pasos cortos, sin pivotar fuerte ni patear. Si molesta, haz la sombra con los pies quietos.', 'Etapa 2: patadas al 50 %, sin potencia y girando bien el pie de apoyo. Sin cambios de nivel ni sprawl.', ''][k] : '';
  sheet(`<span class="sh-k">${CAT[d.cat][0]}</span><h3>${esc(d.n)}</h3><div class="sh-d">${esc(d.dose)} · unos ${d.min} min</div>${kw ? `<div class="warn">${ico('i-shield')}<span>${kw}</span></div>` : ''}
   <ol class="how">${d.how.map(s => `<li><span>${esc(s)}</span></li>`).join('')}</ol>
   ${d.cues.length ? `<ul class="cues">${d.cues.map(s => `<li>${esc(s)}</li>`).join('')}</ul>` : ''}
@@ -1234,7 +1327,7 @@ function pool(c) {
  const take = k => L.flatMap(l => CB[k][l]);
  let atk = take('atk'); if (c.mode === 'mma') atk = atk.concat(take('mma'), take('mma'));
  let def = take('def'); if (c.mode === 'mma') def = def.concat(['sprawl','sprawl-arriba']);
- if (db.knee) { const ok = x => x.split('-').every(t => !KNEE_BAD.has(t)); atk = atk.filter(ok); def = def.filter(ok); }
+ const bad = KNEE_BAD[db.kst]; if (bad) { const ok = x => x.split('-').every(t => !bad.has(t)); atk = atk.filter(ok); def = def.filter(ok); }
  if (!atk.length) atk = ['1-2']; if (!def.length) def = ['bloquea'];
  if (c.focus === 'atk') return atk;
  if (c.focus === 'def') return def;
@@ -1461,6 +1554,32 @@ function praySheet(k) {
   <div class="row" style="margin-top:16px">${PS.i > 0 ? `<button class="btn ghost" data-a="pp" data-k="-1">${ico('i-prev')}Atrás</button>` : ''}
   ${last ? `<button class="btn red" data-a="pdone">${ico('i-check')}Amén</button>` : `<button class="btn red" data-a="pp" data-k="1">Siguiente${ico('i-next')}</button>`}</div>`);
 }
+function opSheet() {
+ const ago = n => { const d = parse(TODAY); d.setMonth(d.getMonth() - n); return ymd(d); };
+ sheet(`<span class="sh-k">Rodilla</span><h3>Fecha de la operación</h3><p class="muted">Con ella la app sabe cuántos meses llevas y te avisa cuando toque cambiar de etapa.</p>
+  <span class="lbl">Atajos</span><div class="chips">${[6, 7, 8].map(n => `<button class="chip${db.op === ago(n) ? ' on' : ''}" data-a="opQuick" data-v="${ago(n)}">Hace ${n} meses</button>`).join('')}</div>
+  <span class="lbl">Fecha exacta</span><input id="oDate" type="date" value="${db.op || ''}" max="${TODAY}">
+  <div class="acts"><button class="btn red wide" data-a="opSave">Guardar</button></div>`);
+}
+function hopSheet() {
+ const h = db.hop.slice(-6).reverse();
+ sheet(`<span class="sh-k">Rodilla</span><h3>Test de salto a una pierna</h3><p class="muted">Compara la pierna operada con la sana. Objetivo: 90 % o más, uno de los criterios para el alta. Hazlo solo cuando tu fisio te deje saltar a una pierna.</p>
+  <ol class="how"><li><span>Calienta 10 minutos.</span></li><li><span>De pie sobre una pierna, con la punta del pie en una línea, salta hacia delante lo más lejos que puedas y cae sobre la misma pierna.</span></li><li><span>Aguanta la caída 2 segundos sin apoyar el otro pie. Si no la aguantas, ese salto no vale.</span></li><li><span>Mide de la línea al talón. Haz 3 saltos con cada pierna y apunta el mejor.</span></li></ol>
+  <span class="lbl">Pierna operada (cm)</span><input id="hOp" type="number" inputmode="numeric" min="1" max="400">
+  <span class="lbl">Pierna sana (cm)</span><input id="hOk" type="number" inputmode="numeric" min="1" max="400">
+  <div class="acts"><button class="btn red wide" data-a="hopSave">Guardar</button></div>
+  ${h.length ? `<span class="lbl">Tus tests</span>${h.map(x => { const l = Math.round(x.o / x.s * 100), d = parse(x.d); return `<div class="hh"><span>${d.getDate()} ${MES3[d.getMonth()]}</span><span>${x.o} / ${x.s} cm</span><b class="${l >= 90 ? 'ok' : ''}">${l} %</b></div>`; }).join('')}` : ''}`);
+}
+function rtsSheet() {
+ const sc = $('sheet').hidden ? 0 : $('sheet').querySelector('.sh-card').scrollTop, [n, t] = rtsCount(), m = opMonths(), lh = lastHop();
+ const row = (x) => { const [id, txt, auto] = x, ok = rtsOk(id), act = id === 'mes' ? 'op' : id === 'hop' ? 'hop' : 'rtsTog';
+  const meta = id === 'mes' ? (m != null ? 'Llevas ' + fmtM(m) + ' meses' : 'Pon la fecha de la operación') : id === 'hop' ? (lh != null ? 'Último test: ' + lh + ' %' : 'Haz el test de salto') : '';
+  return `<div class="it${ok ? ' on' : ''}${auto ? ' auto' : ''}"><button class="it-m" data-a="${act}" data-id="${id}"><span class="ic">${ico(auto ? 'i-bolt' : 'i-shield')}</span><span class="tx"><b>${esc(txt)}</b>${meta ? `<span>${esc(meta)}</span>` : ''}</span></button><button class="ck" data-a="${act}" data-id="${id}" aria-pressed="${ok}" aria-label="${esc(txt)}">${ico('i-check')}</button></div>`; };
+ sheet(`<span class="sh-k">Rodilla · ${n} de ${t}</span><h3>¿Listo para volver?</h3><p class="muted">Lo que suelen pedir fisios y médicos antes de volver al contacto tras operarse el cruzado. Volver antes de los 9 meses aumenta mucho el riesgo de volver a romperse.</p>
+  <div class="list">${RTS.map(row).join('')}</div>
+  <div class="acts">${n === t && db.kst < 4 ? `<button class="btn red wide" data-a="kst" data-v="4">${ico('i-check')}Tengo el alta: plan completo</button>` : ''}<button class="btn ghost wide" data-a="close">Cerrar</button></div>`);
+ $('sheet').querySelector('.sh-card').scrollTop = sc;
+}
 function backSheet() {
  const now = new Date(), y = now.getMonth() >= 2 ? now.getFullYear() + 1 : now.getFullYear();
  sheet(`<span class="sh-k">Objetivo</span><h3>Vuelta al gimnasio</h3><p class="muted">Pon el día que vuelves a kickboxing o MMA: verás la cuenta atrás y el plan se repartirá en fases.</p>
@@ -1542,7 +1661,18 @@ const ACT = {
  pdone: () => { const id = PS.k === 'm' ? 'om' : 'on', r = day(TODAY, true); if (!r.f[id]) toggle('f', id); closeSheet(); render(); toast('Amén. Oración marcada.'); },
  back: backSheet,
  backQuick: b => { db.back = b.dataset.v; save(); closeSheet(); render(); toast('Fecha guardada. A por marzo.'); },
- knee: () => { db.knee = !db.knee; save(); render(); toast(db.knee ? 'Modo rodilla activado' : 'Plan completo activado. Ve a más poco a poco.'); },
+ kst: b => { const v = +b.dataset.v; if (!(v >= 1 && v <= 4)) return; db.kst = v; save(); if (!$('sheet').hidden) closeSheet(); render();
+  toast(v === 4 ? (rtsCount()[0] < rtsCount()[1] ? 'Plan completo. Repasa con tu fisio la lista del alta.' : 'Plan completo. A por todas, con cabeza.') : 'Rodilla en etapa ' + v + ': ' + KST[v - 1][0].toLowerCase()); },
+ op: opSheet,
+ opQuick: b => { db.op = b.dataset.v; save(); closeSheet(); render(); toast('Llevas ' + Math.floor(opMonths()) + ' meses desde la operación'); },
+ opSave: () => { const v = $('oDate').value; if (/^\d{4}-\d{2}-\d{2}$/.test(v) && v <= TODAY) { db.op = v; save(); } closeSheet(); render(); },
+ hop: hopSheet,
+ hopSave: () => { const o = Math.round(+$('hOp').value), k = Math.round(+$('hOk').value);
+  if (!(o > 0 && o <= 400 && k > 0 && k <= 400)) { toast('Pon los centímetros de las dos piernas'); return; }
+  db.hop = db.hop.filter(x => x.d !== TODAY); db.hop.push({d:TODAY, o, s:k}); save(); closeSheet(); render();
+  const l = Math.round(o / k * 100); toast('Pierna operada al ' + l + ' %' + (l >= 90 ? '. Criterio cumplido.' : '. Objetivo: 90 %.')); },
+ rts: rtsSheet,
+ rtsTog: b => { const id = b.dataset.id; db.rts[id] = !db.rts[id]; save(); render(); rtsSheet(); },
  backSave: () => { const v = $('bDate').value; if (/^\d{4}-\d{2}-\d{2}$/.test(v)) { db.back = v; save(); } closeSheet(); render(); },
  backClear: () => { db.back = null; save(); closeSheet(); render(); },
  backup: backupSheet,
