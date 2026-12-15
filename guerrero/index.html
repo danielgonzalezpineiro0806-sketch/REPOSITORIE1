@@ -14,10 +14,16 @@
 <link rel="icon" type="image/svg+xml" href="icon.svg">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.json">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&family=EB+Garamond:ital,wght@1,500&display=swap">
 <style>
+/* Tipografías guardadas con la app (licencia SIL OFL) para que funcione sin conexión */
+@font-face{font-family:'Anton';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/anton-400.woff2) format('woff2')}
+@font-face{font-family:'Barlow';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/barlow-400.woff2) format('woff2')}
+@font-face{font-family:'Barlow';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/barlow-500.woff2) format('woff2')}
+@font-face{font-family:'Barlow';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/barlow-600.woff2) format('woff2')}
+@font-face{font-family:'Barlow';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/barlow-700.woff2) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/barlow-condensed-600.woff2) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/barlow-condensed-700.woff2) format('woff2')}
+@font-face{font-family:'EB Garamond';font-style:italic;font-weight:500;font-display:swap;src:url(fonts/eb-garamond-500i.woff2) format('woff2')}
 :root{color-scheme:dark;--bg:#0b0b0d;--s1:#141417;--s2:#1c1c21;--s3:#26262d;--line:#303038;--ink:#f2ede4;--mute:#a39e96;--red:#cf2a1f;--redt:#ff6f61;--steel:#8d949d;--blue:#2457c5;
  --fd:"Anton",Impact,"Arial Narrow",sans-serif;--fc:"Barlow Condensed","Arial Narrow",sans-serif;--fb:"Barlow",-apple-system,"Segoe UI",Roboto,Arial,sans-serif;--fv:"EB Garamond",Georgia,serif;
  --gl:max(16px,env(safe-area-inset-left,0px));--gr:max(16px,env(safe-area-inset-right,0px))}
@@ -93,6 +99,7 @@ h1,h2,h3{margin:0;font-weight:400}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 18px;border-radius:12px;background:var(--s3);font:700 18px var(--fc);text-transform:uppercase;letter-spacing:.02em}
 .btn.red{background:var(--red);color:#fff}
 a.btn{text-decoration:none;color:var(--ink)}
+label.btn{cursor:pointer}
 .row .btn{white-space:nowrap;padding:0 12px}
 .btn.ghost{background:transparent;border:1.5px solid #4a4a55}
 .btn.wide{width:100%}
@@ -290,6 +297,9 @@ textarea{min-height:110px;resize:vertical;font-size:14px}
 .goal .gs{font-size:14px;color:var(--mute)}
 .warn{display:flex;gap:10px;align-items:flex-start;margin-top:14px;padding:12px 14px;border-radius:12px;background:#2a1512;border:1px solid #6a241c;font-size:15px;line-height:1.4}
 .warn svg{color:var(--redt);margin-top:1px}
+.bkd{margin-top:10px}
+.bkd summary{cursor:pointer;font:700 15px var(--fc);color:var(--mute);padding:6px 0}
+.bkd textarea{margin-top:6px;min-height:90px}
 .kop{display:flex;align-items:center;gap:12px;margin-bottom:12px}
 .kop div{margin-right:auto}
 .kop b{display:block;font:400 30px/1 var(--fd);text-transform:uppercase}
@@ -815,6 +825,24 @@ const PRAY = {
   ['Descanso','«En paz me acostaré, y asimismo dormiré; porque solo tú, Jehová, me haces vivir confiado» (Salmos 4:8).', 1]]}
 };
 
+/* ---------- App instalable y sin conexión ---------- */
+let inFrame = true; try { inFrame = window.self !== window.top; } catch (e) {}
+const STANDALONE = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
+const IOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+let installEvt = null, DLNS = null;
+try { if (window.claude && window.claude.use) window.claude.use('downloads').then(n => { DLNS = n; }, () => {}); } catch (e) {}
+if (!inFrame && 'serviceWorker' in navigator && /^https?:$/.test(location.protocol)) window.addEventListener('load', () => { navigator.serviceWorker.register('sw.js').catch(() => {}); });
+try { if (navigator.storage && navigator.storage.persist) navigator.storage.persisted().then(p => p || navigator.storage.persist()).catch(() => {}); } catch (e) {}
+window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; if (view === 'progreso') render(); });
+window.addEventListener('appinstalled', () => { installEvt = null; toast('Guerrero instalada'); });
+function installPanel() {
+ if (inFrame || STANDALONE) return '';
+ return `<h2 class="sh">Instalar como app</h2><div class="panel"><p style="margin:0 0 10px">Con un icono en la pantalla de inicio, a pantalla completa y sin conexión.</p>
+  ${installEvt ? `<button class="btn red wide" data-a="install">${ico('i-down')}Instalar Guerrero</button>`
+  : IOS ? `<ol class="how" style="margin:0"><li><span>Abre esta página en Safari.</span></li><li><span>Pulsa el botón Compartir (el cuadrado con la flecha hacia arriba).</span></li><li><span>Elige «Añadir a pantalla de inicio» y pulsa «Añadir».</span></li></ol>`
+  : `<ol class="how" style="margin:0"><li><span>Abre el menú del navegador (los tres puntos).</span></li><li><span>Elige «Instalar aplicación» o «Añadir a pantalla de inicio».</span></li></ol>`}</div>`;
+}
+
 /* ---------- Datos ---------- */
 const KEY = 'guerrero.v1';
 const blank = () => ({v:1, t:0, days:{}, pure:{start:null, best:0, falls:[], wins:[]}, habits:HDEF.slice(), custom:[], reasons:[], rx:[],
@@ -1084,6 +1112,7 @@ function renderHoy() {
   </div></div>${backBtn()}</div></header>
   <div class="in"><h2 class="sh">Lo de hoy <small>${done} de ${it.length}</small></h2>
   ${grp('c', 'Combate · ' + planOf(dow).n, 'i-glove')}${grp('b', 'Blindaje', 'i-fist')}${grp('f', 'Fe', 'i-cross')}${grp('h', 'Disciplina', 'i-shield')}
+  ${bkDue() ? `<button class="back" data-a="backup" style="margin-top:14px">${ico('i-down')}<span>Guarda una copia de tus datos</span><b>${bkDays() == null ? 'sin copia' : 'hace ' + bkDays() + ' días'}</b></button>` : ''}
   <div class="verse"><svg class="bg" viewBox="0 0 40 60" aria-hidden="true"><path d="M20 2v56M6 18h28"/></svg><p>${esc(v[0])}</p><cite>${esc(v[1])}</cite></div>
   <p class="note">Versículos de la Reina-Valera 1960. Un día cuenta como ganado si cumples al menos el 70 %.</p></div>`;
 }
@@ -1284,8 +1313,9 @@ function renderPro() {
   ${trig.length ? `<div class="grp" style="margin-top:0">Lo que más te hace caer</div><div class="bars">${trig.map(([t, n]) => `<div class="br w"><span class="lb">${esc(t)}</span><span class="tr"><i style="width:${n / tmax * 100}%"></i></span><span class="v">${n}</span></div>`).join('')}</div><p class="note">${f30} ${plural(f30, 'caída', 'caídas')} en los últimos 30 días. Conocer al rival es media pelea.</p>` : '<p class="empty">Sin caídas registradas. Sigue así.</p>'}</div>
   <h2 class="sh">Hábitos en 30 días</h2>
   <div class="panel">${hab.length && span ? `<div class="bars">${hab.map(h => `<div class="br w"><span class="lb">${esc(h.n)}</span><span class="tr"><i style="width:${h.p}%"></i></span><span class="v">${h.p}%</span></div>`).join('')}</div>` : '<p class="empty">Marca tus hábitos unos días para ver los porcentajes.</p>'}</div>
+  ${installPanel()}
   <h2 class="sh">Copia de seguridad</h2>
-  <div class="panel"><p class="empty" style="margin-bottom:12px">Tus datos se guardan en tu cuenta de Claude y en este navegador. Con una copia puedes pasarlos a otro sitio.</p><button class="btn wide" data-a="backup">${ico('i-copy')}Copia de seguridad</button></div>
+  <div class="panel"><p class="empty" style="margin-bottom:12px">${cloud ? 'Tus datos se guardan en tu cuenta de Claude y en este navegador.' : 'Tus datos se guardan en este móvil al momento, también sin conexión.'} Guarda una copia en un archivo de vez en cuando: sirve para cambiar de móvil o pasar los datos a la app instalada. ${bkAgo()}</p><button class="btn wide" data-a="backup">${ico('i-down')}Copia de seguridad</button></div>
  </div>`;
 }
 function render() { ({hoy:renderHoy, combate:renderCom, blindaje:renderBl, fe:renderFe, progreso:renderPro})[view](); }
@@ -1602,12 +1632,27 @@ function backSheet() {
   <span class="lbl">Otra fecha</span><input id="bDate" type="date" value="${db.back || ''}" min="${TODAY}">
   <div class="acts"><button class="btn red wide" data-a="backSave">Guardar</button>${db.back ? `<button class="btn ghost wide" data-a="backClear">Quitar la fecha</button>` : ''}</div>`);
 }
+/* ---------- Copia de seguridad ---------- */
+const BKKEY = 'guerrero.bk', PREVKEY = 'guerrero.prev';
+let bkPending = null;
+const bkTime = () => { try { return +localStorage.getItem(BKKEY) || 0; } catch (e) { return 0; } };
+const bkDays = () => { const t = bkTime(); return t ? Math.floor((Date.now() - t) / DAYMS) : null; };
+const bkAgo = () => { const n = bkDays(); return n == null ? 'Aún no has guardado ninguna.' : 'Última copia: ' + (n === 0 ? 'hoy' : n === 1 ? 'ayer' : 'hace ' + n + ' días') + '.'; };
+const bkDue = () => !inFrame && Object.keys(db.days).length >= 3 && (bkDays() == null || bkDays() >= 14);
+function bkMark() { try { localStorage.setItem(BKKEY, String(Date.now())); } catch (e) {} toast('Copia guardada'); if (!$('sheet').hidden) backupSheet(); render(); }
+function bkCheck(o) { return o && typeof o === 'object' && o.days && typeof o.days === 'object'; }
 function backupSheet() {
+ let prev = null; try { prev = localStorage.getItem(PREVKEY); } catch (e) {}
+ const pend = bkPending ? Object.keys(bkPending.days).length : 0;
  sheet(`<span class="sh-k">Tus datos</span><h3>Copia de seguridad</h3>
-  <span class="lbl">Copia actual</span><textarea id="bkOut" readonly>${esc(JSON.stringify(db))}</textarea>
-  <div class="acts"><button class="btn wide" data-a="bkCopy">${ico('i-copy')}Copiar</button></div>
-  <span class="lbl">Recuperar una copia (pega aquí el texto)</span><textarea id="bkIn" placeholder="Pega aquí tu copia"></textarea>
-  <div class="acts"><button class="btn red wide" data-a="bkLoad">Reemplazar mis datos con esta copia</button></div>`);
+  <p class="muted">Todo se guarda solo en este ${inFrame ? 'navegador y en tu cuenta de Claude' : 'móvil'} cada vez que marcas algo. La copia es un archivo con todos tus datos: guárdala en Archivos, iCloud o Drive. ${bkAgo()}</p>
+  <div class="acts"><button class="btn red wide" data-a="bkFile">${ico('i-down')}Guardar copia en un archivo</button><button class="btn wide" data-a="bkCopy">${ico('i-copy')}Copiar como texto</button></div>
+  <span class="lbl">Recuperar una copia</span>
+  ${bkPending ? `<div class="warn" style="margin:0 0 8px">${ico('i-shield')}<span>Copia con ${pend} ${plural(pend, 'día', 'días')} registrados. Sustituirá los datos de ahora (podrás deshacerlo).</span></div>
+   <div class="acts" style="margin-top:0"><button class="btn red wide" data-a="bkApply">Recuperar esta copia</button><button class="btn ghost wide" data-a="bkCancel">Cancelar</button></div>`
+  : `<div class="acts" style="margin-top:0"><label class="btn wide" for="bkPick">${ico('i-link')}Abrir un archivo de copia</label></div><input id="bkPick" type="file" accept=".json,application/json,text/plain" hidden>
+   <details class="bkd"><summary>O pegar el texto de una copia</summary><textarea id="bkIn" placeholder="Pega aquí tu copia"></textarea><div class="acts"><button class="btn ghost wide" data-a="bkLoad">Usar este texto</button></div></details>`}
+  ${prev ? `<span class="lbl">Deshacer</span><div class="acts" style="margin-top:0"><button class="btn ghost wide" data-a="bkUndo">Volver a los datos de antes de recuperar</button></div>` : ''}`, () => { bkPending = null; });
 }
 
 /* ---------- Acciones ---------- */
@@ -1690,12 +1735,25 @@ const ACT = {
  rtsTog: b => { const id = b.dataset.id; db.rts[id] = !db.rts[id]; save(); render(); rtsSheet(); },
  backSave: () => { const v = $('bDate').value; if (/^\d{4}-\d{2}-\d{2}$/.test(v)) { db.back = v; save(); } closeSheet(); render(); },
  backClear: () => { db.back = null; save(); closeSheet(); render(); },
- backup: backupSheet,
- bkCopy: () => { const t = $('bkOut'); try { navigator.clipboard.writeText(t.value).then(() => toast('Copiado'), () => { t.select(); toast('Selecciona el texto y cópialo'); }); } catch (e) { t.select(); toast('Selecciona el texto y cópialo'); } },
+ backup: () => { bkPending = null; backupSheet(); },
+ bkFile: () => {
+  const txt = JSON.stringify(db), name = 'guerrero-copia-' + TODAY + '.json';
+  if (DLNS) { DLNS.save({filename:name, data:txt}).then(bkMark, e => { if (!e || e.code !== 'declined') toast('No se ha podido guardar el archivo. Usa «Copiar como texto».'); }); return; }
+  if (inFrame) { toast('Aquí no se pueden guardar archivos. Usa «Copiar como texto».'); return; }
+  const dl = () => { const a = document.createElement('a'), u = URL.createObjectURL(new Blob([txt], {type:'application/json'})); a.href = u; a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(u); a.remove(); }, 2000); bkMark(); };
+  let file = null; try { file = new File([txt], name, {type:'application/json'}); } catch (e) {}
+  if (file && navigator.canShare && navigator.share && navigator.canShare({files:[file]})) navigator.share({files:[file], title:'Copia de Guerrero'}).then(bkMark, e => { if (!e || e.name !== 'AbortError') dl(); });
+  else dl();
+ },
+ bkApply: () => { if (!bkPending) return; try { localStorage.setItem(PREVKEY, JSON.stringify(db)); } catch (e) {} db = fix(bkPending); bkPending = null; db.t = Date.now(); save(); closeSheet(); render(); toast('Copia recuperada'); },
+ bkCancel: () => { bkPending = null; backupSheet(); },
+ bkUndo: () => { let o = null; try { o = JSON.parse(localStorage.getItem(PREVKEY)); } catch (e) {} if (!bkCheck(o)) return; try { localStorage.removeItem(PREVKEY); } catch (e) {} db = fix(o); db.t = Date.now(); save(); closeSheet(); render(); toast('Datos de antes recuperados'); },
+ install: () => { if (!installEvt) return; installEvt.prompt(); installEvt.userChoice.finally(() => { installEvt = null; render(); }); },
+ bkCopy: () => { const txt = JSON.stringify(db); const fb = () => { const d = document.querySelector('.bkd'); if (d) { d.open = true; const t = $('bkIn'); t.value = txt; t.select(); } toast('Selecciona el texto y cópialo'); }; try { navigator.clipboard.writeText(txt).then(() => toast('Copiado. Pégalo en una nota o un mensaje.'), fb); } catch (e) { fb(); } },
  bkLoad: () => {
   let o; try { o = JSON.parse($('bkIn').value); } catch (e) { toast('Ese texto no es una copia válida'); return; }
-  if (!o || typeof o !== 'object' || !o.days) { toast('Ese texto no es una copia válida'); return; }
-  db = fix(o); save(); closeSheet(); render(); toast('Copia recuperada');
+  if (!bkCheck(o)) { toast('Ese texto no es una copia válida'); return; }
+  bkPending = o; backupSheet();
  },
  close: closeSheet
 };
@@ -1711,6 +1769,12 @@ document.addEventListener('keydown', e => {
  else if (!$('rx').hidden) closeRx();
  else if (!$('ring').hidden) ACT.rgStop();
  else if (!$('sos').hidden) closeSos();
+});
+document.addEventListener('change', e => {
+ if (e.target.id !== 'bkPick' || !e.target.files || !e.target.files[0]) return;
+ const f = e.target.files[0], rd = new FileReader();
+ rd.onload = () => { let o = null; try { o = JSON.parse(rd.result); } catch (x) {} if (!bkCheck(o)) { toast('Ese archivo no es una copia de Guerrero'); return; } bkPending = o; backupSheet(); };
+ rd.readAsText(f);
 });
 window.addEventListener('hashchange', () => show(location.hash.slice(1)));
 document.addEventListener('visibilitychange', () => { if (!document.hidden && (T || S)) wake(true); });

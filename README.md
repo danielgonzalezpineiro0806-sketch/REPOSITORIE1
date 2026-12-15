@@ -70,4 +70,10 @@ Segunda app, independiente de Mi Agenda: entrenamiento diario para volver al kic
 - **Fe:** contador de días limpio con cinturones (blanco a negro) y galones, botón de emergencia «Tengo ganas» (respiración, 10 minutos, un asalto de sombra, versículo, tus motivos y oración), «He caído» con disparadores, Proverbios del día con resumen y enlace, oración guiada de mañana y de noche, hábitos de disciplina editables y versículos por temas (Reina-Valera 1960).
 - **Progreso:** días ganados, rachas, mapa de 15 semanas, minutos por semana, evolución de reflejos, pureza y disparadores, hábitos en 30 días y copia de seguridad.
 
-Los datos se guardan en el navegador y, abierta desde Claude, en tu cuenta.
+### Instalar y usar sin conexión
+
+Publicada en GitHub Pages (`…github.io/REPOSITORIE1/guerrero/`), se instala como una app: en el iPhone, en Safari, Compartir → «Añadir a pantalla de inicio»; en Android, menú → «Instalar aplicación». Se abre a pantalla completa con su icono y funciona sin internet: `guerrero/sw.js` guarda la página, los iconos y las tipografías (que van dentro de `guerrero/fonts/`, licencia SIL OFL). Cuando hay conexión, la app se actualiza sola al abrirla.
+
+### Datos
+
+Todo se guarda al momento en el propio móvil (`localStorage`), también sin conexión, y la app pide al navegador que no borre esos datos. Abierta desde Claude, además se guardan en tu cuenta. En **Progreso → Copia de seguridad**, «Guardar copia en un archivo» descarga (o comparte en el iPhone) un `.json` con todo, y «Abrir un archivo de copia» lo recupera; antes de sustituir los datos se guarda la versión anterior para poder deshacer. Si pasan 14 días sin copia, Hoy lo recuerda. Así se pasan los datos del enlace de Claude a la app instalada o a otro móvil.
