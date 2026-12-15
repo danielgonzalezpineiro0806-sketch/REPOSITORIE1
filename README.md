@@ -55,3 +55,16 @@ Instalada en la pantalla de inicio desde GitHub Pages, la app funciona sin conex
 ## Datos
 
 Todo se guarda en el propio navegador (`localStorage`); no hace falta cuenta ni internet, salvo para cargar las tipografías. No hay avisos ni notificaciones.
+
+---
+
+# Guerrero (`guerrero/`)
+
+Segunda app, independiente de Mi Agenda: entrenamiento diario para volver al kickboxing o MMA y vida cristiana con disciplina. Estilo de cartel de pelea: negro, rojo sangre, malla de jaula y cruces. Se abre con `guerrero/index.html`.
+
+- **Hoy:** octógono que se llena con lo cumplido del día, racha, días limpio, minutos de sombra, cuenta atrás para volver al gimnasio y la lista de todo lo de hoy.
+- **Combate:** plan semanal (técnica y derribos, reflejos y pies, combos, lucha, velocidad, asalto MMA y descanso activo), mínimo diario de 3 minutos de sombra, sombra guiada por voz (kickboxing o MMA, tres niveles, ataque, defensa o mixto), temporizador de asaltos con campana, test de reacción, test de esquiva y finta, y biblioteca de 23 ejercicios con pasos y claves (rodilla al suelo, doble pierna, sprawl, levantada técnica…).
+- **Fe:** contador de días limpio con cinturones (blanco a negro) y galones, botón de emergencia «Tengo ganas» (respiración, 10 minutos, un asalto de sombra, versículo, tus motivos y oración), «He caído» con disparadores, Proverbios del día con resumen y enlace, oración guiada de mañana y de noche, hábitos de disciplina editables y versículos por temas (Reina-Valera 1960).
+- **Progreso:** días ganados, rachas, mapa de 15 semanas, minutos por semana, evolución de reflejos, pureza y disparadores, hábitos en 30 días y copia de seguridad.
+
+Los datos se guardan en el navegador y, abierta desde Claude, en tu cuenta.
