@@ -507,6 +507,9 @@ const DR = [
  {id:'fp', cat:'fuerza', n:'Fuerza de pierna a una pierna', dose:'3 vueltas: búlgaras, peso muerto a una pierna, bajadas y curl de isquios', min:15,
   how:['Sentadilla búlgara: pie de atrás sobre una silla o el sofá. Baja recto y sube empujando con el talón de delante. 8 por pierna.','Peso muerto a una pierna: de pie sobre una pierna, lleva la cadera atrás y baja el tronco con la espalda recta hasta notar el isquio. 8 por pierna; con una mochila cargada si es fácil.','Bajada del escalón: de pie en un escalón, baja el talón de la otra pierna hasta rozar el suelo en 3 segundos y sube. 10 por pierna.','Curl de isquios tumbado: talones sobre una toalla en un suelo liso. Sube la cadera, lleva los talones hacia el culo y vuelve despacio. 8 con las dos piernas y, cuando sea fácil, con una. Los isquios protegen el ligamento cruzado.'],
   cues:['La rodilla apunta al pie, nunca hacia dentro','Empieza siempre por la pierna operada','Lento al bajar','Si es fácil, añade peso: mochila cargada o garrafas']},
+ {id:'iq', cat:'fuerza', n:'Isquios a tope', dose:'3 vueltas: nórdicos, curl, puente con la rodilla doblada y peso muerto', min:15,
+  how:['Nórdicos: de rodillas sobre un cojín y con los talones sujetos bajo el sofá. Baja el cuerpo recto hacia delante lo más lento que puedas y frena con las manos. 5 repeticiones. Si el fisio aún no te deja apoyar las rodillas, haz el curl con toalla bajando en 4 segundos.','Curl con toalla a una pierna: tumbado, talón sobre una toalla en un suelo liso y cadera arriba. Recoge el talón hasta el culo y estira en 4 segundos. 8 por pierna.','Puente con la rodilla muy doblada: talón cerca del culo, sube la cadera con una pierna y aguanta 30 segundos. Ahí es donde más fuerza pierde el isquio cuando se saca el injerto.','Peso muerto rumano a una pierna con peso (mochila cargada o garrafas): espalda recta y baja lento hasta notar el isquio. 8 por pierna.'],
+  cues:['Con injerto de isquio, la fuerza con la rodilla muy doblada es la que más tarda','Bajar lento es lo que más protege','Molestia muscular sí; tirón o pinchazo, para','Empieza por la pierna operada']},
  {id:'at', cat:'pies', n:'Aterrizajes y control de rodilla', dose:'3 series de 5 de cada salto', min:8,
   how:['Salto vertical con las dos piernas y aterriza en silencio: cadera atrás, rodillas flexionadas y alineadas con los pies. Aguanta 2 segundos.','Salto hacia delante y clava la caída, igual de quieto.','Patinador: salto lateral de una pierna a la otra y aguanta 2 segundos sobre la pierna que cae.','Cuando los domines sin que la rodilla se vaya hacia dentro: saltos hacia delante a una pierna, aguantando la caída.'],
   cues:['Aterriza en silencio','Rodilla sobre el pie, nunca hacia dentro','Calidad antes que altura','Si la rodilla se hincha al día siguiente, baja el volumen']},
@@ -518,7 +521,7 @@ const DR = [
   cues:['Reacciona a la voz, no adivines','Frena con la cadera baja y la rodilla sobre el pie','Manos arriba siempre','Pasos cortos y explosivos']},
  {id:'pl', cat:'pies', n:'Pliometría y frenadas', dose:'4 bloques de saltos, sprints y frenadas', min:10,
   how:['Saltos a una pierna hacia delante: 3 seguidos y clava el último. 5 por pierna.','Patinador largo: salto lateral de una pierna a la otra y aguanta la caída. 6 por lado.','Sprint de 5 metros y frena en seco en guardia en dos pasos. 6 veces.','Sprint, frena y cambia de dirección, a 45° y a 90°. 6 por lado.'],
-  cues:['Frena bajando la cadera','Rodilla sobre el pie, nunca hacia dentro','Para si pierdes la técnica','Empieza por la pierna operada']},
+  cues:['Calienta bien los isquios antes de sprintar','Frena bajando la cadera','Rodilla sobre el pie, nunca hacia dentro','Para si pierdes la técnica']},
  {id:'tl', cat:'sombra', n:'Asaltos libres', dose:'Temporizador con campana, sin voz', min:9, t:{r:3,w:180,s:60}, hide:true, how:[], cues:[]},
  {id:'cn', cat:'lucha', n:'Cambio de nivel', dose:'3 series de 10', min:4,
   how:['Desde tu guardia, flexiona las rodillas y baja la cadera de golpe, sin inclinar la espalda.','Cabeza arriba, mirando al pecho del rival imaginario. Codos pegados, manos delante.','Sube a la guardia al instante. Es un gesto corto y explosivo.'],
@@ -572,7 +575,7 @@ const SOMBRA = new Set(['sl','sv','sm','ed','tl','sa']);
 // Rodilla (LCA y menisco): etapa desde la que vuelve cada ejercicio (1 a 3; 4 es el alta)
 const KST = [
  ['Protección','Hasta los 6 meses','Sin patadas, saltos, pivotes ni rodilla al suelo. Trabajas manos, reflejos, blindaje y técnica con la cabeza.'],
- ['Agilidad','De 6 a 8 meses','Saltos, frenadas, cambios de dirección y comba, como ya haces con el fisio, y agilidad reactiva con voz. Patadas subiendo la potencia cada semana, cambios de nivel hasta media sentadilla y fuerza a una pierna dos días por semana. Todavía nada de rodilla al suelo, sprawl ni derribos completos: cuando el fisio te deje apoyar la rodilla y bajar a fondo, pasa a la etapa 3.'],
+ ['Agilidad','De 6 a 8 meses','Saltos, frenadas, cambios de dirección y comba, como ya haces con el fisio, y agilidad reactiva con voz. Patadas subiendo la potencia cada semana, cambios de nivel hasta media sentadilla, fuerza a una pierna e isquios. Todavía nada de rodilla al suelo, sprawl ni derribos completos: cuando el fisio te deje apoyar la rodilla y bajar a fondo, pasa a la etapa 3.'],
  ['Contacto','De 8 a 10 meses','Vuelven la rodilla al suelo, la doble pierna, el sprawl y la levantada técnica: al 50 % y sobre colchoneta, subiendo cada semana si la rodilla no se hincha al día siguiente.'],
  ['Alta','Desde los 9 meses y con el visto bueno','Plan completo. Dos días por semana sale la prevención de rodilla: el riesgo de volver a romperse es más alto en los dos primeros años.']
 ];
@@ -660,7 +663,7 @@ const PLAN_2 = [
  {n:'Técnica y pierna', d:['sl','sv','cn','fp']},
  {n:'Reflejos y pies', d:['rs','rf','ar','ed','mh']},
  {n:'Combos y saltos', d:['sv','rb','pl','fe','co']},
- {n:'Lucha de pie', d:['cn','mdp','fp','vd']},
+ {n:'Lucha de pie', d:['cn','mdp','iq','vd']},
  {n:'Velocidad y agilidad', d:['rs','ar','rb','pa','cb']},
  {n:'Asalto de pie', d:['sa','ag','pt']}
 ];
@@ -671,7 +674,7 @@ const PLAN_3 = [
  {n:'Combos y saltos', d:['sv','rb','pl','fe','co']},
  {n:'Lucha', d:['cn','pc','ge','sp','lt']},
  {n:'Velocidad y reflejos', d:['rs','rb','sv','rf','cb']},
- {n:'Asalto MMA', d:['sm','fp']}
+ {n:'Asalto MMA', d:['sm','iq']}
 ];
 const planOf = dow => [null, PLAN_K, PLAN_2, PLAN_3, PLAN][db.kst][dow];
 const PHASES = [['Cimientos','Técnica lenta y perfecta, y la base de cuello, nudillos y muñecas. Sombra en nivel básico.','b'],['Volumen','Más volumen: sombra en nivel medio, ráfagas y reflejos a diario.','m'],['Afilado','Velocidad y precisión: nivel avanzado, asaltos largos y tus mejores marcas.','p']];
@@ -909,8 +912,8 @@ function itemsFor(d) {
  out.push({g:'c', id:'min', n:'Mínimo diario: 3 min de sombra', meta: (s => Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'))(Math.floor(sm * 60)) + ' de 3:00 hechos', done: sm >= 3, auto:1, i:'i-glove'});
  planOf(dow).d.forEach(id => out.push({g:'c', id, n:D[id].n, meta:D[id].dose, done:!!r.c[id], drill:1, i:CAT[D[id].cat][1]}));
  const pd = planOf(dow).d;
- if (db.kst < 4 && !pd.includes('fp')) out.push({g:'c', id:'rh', n:D.rh.n, meta:D.rh.dose, done:!!r.c.rh, drill:1, i:'i-shield'});
- const pv = db.kst === 4 && db.op ? (dow === 1 ? 'at' : dow === 4 ? 'fp' : null) : null;
+ if (db.kst < 4 && !pd.includes('fp') && !pd.includes('iq')) out.push({g:'c', id:'rh', n:D.rh.n, meta:D.rh.dose, done:!!r.c.rh, drill:1, i:'i-shield'});
+ const pv = db.kst === 4 && db.op ? (dow === 1 ? 'at' : dow === 4 ? 'iq' : null) : null;
  if (pv && !pd.includes(pv)) out.push({g:'c', id:pv, n:D[pv].n, meta:'Prevención de rodilla · ' + D[pv].dose, done:!!r.c[pv], drill:1, i:'i-shield'});
  const bp = BPLAN[dow];
  if (bp) out.push({g:'b', id:BL[bp].id, n:'Blindaje de ' + BL[bp].n.toLowerCase(), meta:'Nivel ' + blLvl(bp).l + ' · unos ' + blMin(bp) + ' min guiados', done:!!r.c[BL[bp].id], bl:bp, i:'i-fist'});
