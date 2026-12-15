@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Guerrero</title>
-<meta name="claude:search" content="App diaria de entrenamiento y fe con estética de cartel de MMA: sombra guiada por voz con combinaciones, temporizador de asaltos con campana, tests de reflejos, ejercicios de derribo y rodilla al suelo para la doble pierna, y plan semanal. Otra pestaña lleva la vida cristiana: contador de días limpio con cinturones, botón de emergencia ante la tentación, Proverbios del día, oración guiada y hábitos de disciplina. Fondo negro, rojo sangre, malla de jaula octogonal y cruces.">
+<meta name="claude:search" content="App diaria de entrenamiento y fe con estética de cartel de MMA: sombra guiada por voz con combinaciones, temporizador de asaltos con campana, tests de reflejos, ejercicios de derribo y rodilla al suelo para la doble pierna, y plan semanal. La pestaña Blindaje trae rutinas guiadas para fortalecer cuello, nudillos y muñecas con niveles. Otra pestaña lleva la vida cristiana: contador de días limpio con cinturones, botón de emergencia ante la tentación, Proverbios del día, oración guiada y hábitos de disciplina. Fondo negro, rojo sangre, malla de jaula octogonal y cruces.">
 <meta name="theme-color" content="#0b0b0d">
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -199,7 +199,7 @@ details.vs cite{display:block;font:700 15px var(--fc);font-style:normal;color:va
 
 /* Navegación */
 .nav{position:fixed;left:0;right:0;bottom:0;z-index:40;background:#0b0b0df5;border-top:1px solid var(--line);padding:6px var(--gr) calc(6px + env(safe-area-inset-bottom,0px)) var(--gl)}
-.nav .in{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:0}
+.nav .in{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;padding:0}
 .nav button{display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 0;min-height:56px;color:var(--mute);font:700 14px var(--fc);border-radius:12px}
 .nav button svg.i{width:26px;height:26px}
 .nav button.on{color:var(--ink);background:#ffffff0d}
@@ -274,6 +274,31 @@ textarea{min-height:110px;resize:vertical;font-size:14px}
 .pdots{display:flex;gap:5px;margin:12px 0}
 .pdots i{flex:1;height:5px;border-radius:2px;background:var(--s3)}
 .pdots i.on{background:var(--redt)}
+/* Blindaje */
+.fist{width:100%;height:auto;display:block;filter:drop-shadow(0 10px 18px #0009)}
+.fist .fl{font:700 23px var(--fc);fill:#ff6f61}
+.fist .fw{font:400 18px var(--fd);fill:#fff}
+.poster.pb{grid-template-columns:minmax(0,1fr) minmax(0,.85fr)}
+.blc{background:var(--s1);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:10px}
+.blc.td{border-color:#7a221c;background:linear-gradient(160deg,#21130f,var(--s1) 60%)}
+.blh{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.blh h3{font:400 30px/1 var(--fd);text-transform:uppercase;margin-right:auto}
+.tag{display:inline-flex;align-items:center;gap:4px;font:700 14px var(--fc);padding:4px 10px;border-radius:999px;background:var(--red);color:#fff}
+.tag.ok{background:var(--ink);color:#111}
+.tag svg.i{width:16px;height:16px;stroke-width:3}
+.blc p{margin:6px 0 8px;color:#d9d2c6}
+.blm{font:600 15px/1.3 var(--fc);color:var(--mute)}
+.lvl{height:8px;border-radius:4px;background:var(--s3);overflow:hidden;margin-top:8px}
+.lvl i{display:block;height:100%;background:var(--redt)}
+.exr{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;min-height:50px;padding:6px 12px 6px 8px;border-radius:12px;background:var(--s2);border:1px solid var(--line)}
+.exr b{width:30px;height:30px;border-radius:8px;background:var(--s3);display:grid;place-items:center;font:400 16px var(--fd);color:var(--redt)}
+.exr span{font-weight:600;line-height:1.25}
+.exr em{font:600 15px var(--fc);font-style:normal;color:var(--mute)}
+.prog3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.prog3 div{background:var(--s1);border:1px solid var(--line);border-radius:12px;padding:12px}
+.prog3 b{display:block;font:700 16px/1.2 var(--fc);color:var(--redt);margin-bottom:4px}
+.prog3 span{font-size:15px;line-height:1.3}
+.rg-how{max-width:520px;margin:8px auto 0;text-align:center;font-size:17px;line-height:1.45;color:#ffffffdd;min-height:1em;padding:0 4px}
 .toast{position:fixed;left:50%;top:calc(12px + env(safe-area-inset-top,0px));transform:translate(-50%,-20px);background:var(--ink);color:#111;font:700 17px var(--fc);padding:12px 18px;border-radius:12px;z-index:90;opacity:0;transition:opacity .25s,transform .25s;pointer-events:none;max-width:calc(100vw - 32px);text-align:center}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 @media (max-width:380px){.st b{font-size:34px}.st span{font-size:15px}.oct .ot{font-size:44px}.legend{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -315,17 +340,20 @@ textarea{min-height:110px;resize:vertical;font-size:14px}
  <symbol id="i-prev" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
  <symbol id="i-walk" viewBox="0 0 24 24"><circle cx="13" cy="4" r="2"/><path d="M9 21l3-6 3 3v3M12 15l-1-5 4 2 3 1M11 10l-4 2-1 3"/></symbol>
+ <symbol id="i-fist" viewBox="0 0 24 24"><path d="M6 11V7.5a1.5 1.5 0 0 1 3 0V10M9 9.5V6a1.5 1.5 0 0 1 3 0v3.5M12 9.5V6.5a1.5 1.5 0 0 1 3 0V10M15 10V8.5a1.5 1.5 0 0 1 3 0V14c0 4-2.6 7-6.2 7H10.5C7.9 21 6 19 6 16.3V13"/><path d="M6 13.2c0-1.5 1.2-2.7 2.7-2.7H11a1.5 1.5 0 0 1 0 3H9.2"/></symbol>
  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></symbol>
 </svg>
 
 <section class="view" id="v-hoy"></section>
 <section class="view" id="v-com" hidden></section>
+<section class="view" id="v-bl" hidden></section>
 <section class="view" id="v-fe" hidden></section>
 <section class="view" id="v-pro" hidden></section>
 
 <nav class="nav" aria-label="Secciones"><div class="in">
  <button data-a="tab" data-v="hoy" class="on"><svg class="i"><use href="#i-oct"/></svg>Hoy</button>
  <button data-a="tab" data-v="combate"><svg class="i"><use href="#i-glove"/></svg>Combate</button>
+ <button data-a="tab" data-v="blindaje"><svg class="i"><use href="#i-fist"/></svg>Blindaje</button>
  <button data-a="tab" data-v="fe"><svg class="i"><use href="#i-cross"/></svg>Fe</button>
  <button data-a="tab" data-v="progreso"><svg class="i"><use href="#i-bars"/></svg>Progreso</button>
 </div></nav>
@@ -337,6 +365,7 @@ textarea{min-height:110px;resize:vertical;font-size:14px}
   <div class="rg-mid"><svg viewBox="0 0 200 200" aria-hidden="true"><circle class="trk" cx="100" cy="100" r="90"/><circle id="rgArc" class="arc" cx="100" cy="100" r="90" pathLength="100" stroke-dasharray="100 100"/></svg>
    <div class="rg-c"><span class="rg-ph" id="rgPh">Prepárate</span><span class="rg-tm" id="rgTm">0:10</span><span class="rg-rd" id="rgRd">Asalto 1 de 3</span></div></div>
   <div class="rg-call" id="rgCall" aria-live="polite"></div>
+  <p class="rg-how" id="rgHow"></p>
  </div>
  <div id="rgEnd" class="endbox" hidden></div>
  <div class="fbtns" id="rgBtns">
@@ -401,7 +430,7 @@ let TODAY = ymd(new Date());
 const plural = (n, a, b) => n === 1 ? a : b;
 
 /* ---------- Contenido: combate ---------- */
-const CAT = {sombra:['Sombra','i-glove'], lucha:['Derribos','i-down'], reflejos:['Reflejos','i-bolt'], pies:['Pies','i-feet'], velocidad:['Velocidad','i-fast'], fuerza:['Fuerza','i-dumb'], movilidad:['Movilidad','i-move']};
+const CAT = {blindaje:['Blindaje','i-fist'], sombra:['Sombra','i-glove'], lucha:['Derribos','i-down'], reflejos:['Reflejos','i-bolt'], pies:['Pies','i-feet'], velocidad:['Velocidad','i-fast'], fuerza:['Fuerza','i-dumb'], movilidad:['Movilidad','i-move']};
 const DR = [
  {id:'sl', cat:'sombra', n:'Sombra técnica lenta', dose:'2 asaltos de 3 min al 50 % de velocidad', min:7, t:{r:2,w:180,s:60},
   how:['Ponte frente a un espejo o al reflejo de una ventana. Guardia alta y mentón abajo.','Lanza cada golpe despacio y vuelve por el mismo camino a la guardia.','Gira cadera y pie en directos, ganchos y patadas. Exhala con cada golpe.','Entre combinaciones muévete: nunca te quedes plantado.'],
@@ -415,6 +444,9 @@ const DR = [
  {id:'ed', cat:'reflejos', n:'Esquivas con voz', dose:'3 asaltos de 2 min de defensa y contra', min:8, shadow:{focus:'def',rounds:3,work:120,rest:45},
   how:['La app grita la defensa: esquiva, agacha, bloquea o chequea.','Haz la defensa al instante y contraataca con lo que te cante.','Vista al frente, como si tuvieras al rival delante.'],
   cues:['Esquiva con las piernas, no doblando la espalda','Los ojos no se cierran','Defensa y contra en un solo tiempo']},
+ {id:'bc', cat:'blindaje', n:'Blindaje de cuello', dose:'Rutina guiada', min:8, hide:true, how:[], cues:[]},
+ {id:'bn', cat:'blindaje', n:'Blindaje de nudillos', dose:'Rutina guiada', min:6, hide:true, how:[], cues:[]},
+ {id:'bm', cat:'blindaje', n:'Blindaje de muñecas', dose:'Rutina guiada', min:8, hide:true, how:[], cues:[]},
  {id:'tl', cat:'sombra', n:'Asaltos libres', dose:'Temporizador con campana, sin voz', min:9, t:{r:3,w:180,s:60}, hide:true, how:[], cues:[]},
  {id:'cn', cat:'lucha', n:'Cambio de nivel', dose:'3 series de 10', min:4,
   how:['Desde tu guardia, flexiona las rodillas y baja la cadera de golpe, sin inclinar la espalda.','Cabeza arriba, mirando al pecho del rival imaginario. Codos pegados, manos delante.','Sube a la guardia al instante. Es un gesto corto y explosivo.'],
@@ -470,10 +502,50 @@ const PLAN = [
  {n:'Técnica y derribos', d:['sl','cn','rd','dp','sp']},
  {n:'Reflejos y pies', d:['rs','rf','pa','ed','pt']},
  {n:'Combos y potencia', d:['sv','rb','fe','co']},
- {n:'Lucha', d:['cn','pc','ge','sp','lt','cu']},
+ {n:'Lucha', d:['cn','pc','ge','sp','lt']},
  {n:'Velocidad y reflejos', d:['rs','rb','sv','rf','cb']},
  {n:'Asalto MMA', d:['sm','bs','mv']}
 ];
+const BREST = 12;
+const BL = {
+ cuello:{id:'bc', n:'Cuello', sub:'Encajas mejor los golpes y aguantas en el clinch y en la lucha.', eq:'Nada. Para los encogimientos, una mochila cargada o dos garrafas.', steps:[
+  {n:'Retracción de barbilla', w:40, how:'Mete la barbilla hacia atrás, como haciendo papada, sin bajar la cabeza. Aguanta 2 segundos y suelta.'},
+  {n:'Isométrico al frente', w:20, how:'Mano en la frente: empuja la cabeza contra la mano sin moverla, a un 60 % de tu fuerza.'},
+  {n:'Isométrico atrás', w:20, how:'Manos entrelazadas en la nuca: empuja la cabeza hacia atrás sin moverla.'},
+  {n:'Isométrico lateral izquierdo', w:20, how:'Mano izquierda en la sien: empuja la cabeza contra la mano sin moverla.'},
+  {n:'Isométrico lateral derecho', w:20, how:'Mano derecha en la sien: empuja la cabeza contra la mano sin moverla.'},
+  {n:'Flexión de cuello boca arriba', w:40, how:'Tumbado boca arriba, lleva la barbilla al pecho levantando la cabeza y baja despacio. Los hombros no se despegan.'},
+  {n:'Extensión de cuello boca abajo', w:40, how:'Tumbado boca abajo, levanta la cabeza mirando al suelo, sin echarla atrás del todo, y baja despacio.'},
+  {n:'Lateral tumbado · izquierda', w:30, how:'Tumbado sobre el costado derecho, levanta la cabeza llevando la oreja izquierda hacia el hombro, y baja despacio.'},
+  {n:'Lateral tumbado · derecha', w:30, how:'Tumbado sobre el costado izquierdo, levanta la cabeza llevando la oreja derecha hacia el hombro, y baja despacio.'},
+  {n:'Encogimientos de hombros', w:45, how:'De pie con una mochila cargada o dos garrafas: sube los hombros hacia las orejas, aguanta un segundo y baja.'},
+  {n:'Estiramiento suave', w:40, how:'Oreja hacia el hombro, 20 segundos por lado, sin tirar con la mano.'}
+ ]},
+ nudillos:{id:'bn', n:'Nudillos', sub:'Un puño duro y bien alineado golpea fuerte sin romperse.', eq:'Esterilla o toalla doblada, un cojín firme o el saco y una goma elástica.', steps:[
+  {n:'Puño perfecto', w:30, how:'Cierra los dedos desde las puntas hacia la palma, aprieta y pon el pulgar por fuera, sobre índice y corazón. Abre y repite despacio.'},
+  {n:'Plancha sobre puños', w:30, how:'Sobre la esterilla o la toalla, apóyate en los nudillos de índice y corazón. Muñecas rectas, en línea con el antebrazo.'},
+  {n:'Flexiones sobre puños', w:40, how:'De 8 a 12 flexiones lentas sobre los dos primeros nudillos. Con las rodillas apoyadas si hace falta. Sin dolor.'},
+  {n:'Golpes de alineación', w:60, how:'Golpes lentos al 50 % contra un cojín firme o el saco: comprueba que impactan índice y corazón con la muñeca recta. Alterna manos.'},
+  {n:'Plancha sobre puños', w:30, how:'Otra vez: nudillos de índice y corazón, cuerpo en bloque, respira.'},
+  {n:'Apertura de dedos con goma', w:40, how:'Una goma elástica alrededor de los dedos: ábrelos contra la goma y cierra despacio. Equilibra la fuerza de cerrar el puño.'},
+  {n:'Movilidad y masaje', w:40, how:'Abre y cierra las manos, estira los dedos hacia atrás con suavidad y masajea los nudillos en círculos.'}
+ ]},
+ munecas:{id:'bm', n:'Muñecas', sub:'Una muñeca firme no se dobla en el impacto ni al apoyarte en el suelo.', eq:'Una botella llena o una mancuerna ligera, un martillo, una toalla, un palo con una cuerda y una pelota de tenis.', steps:[
+  {n:'Balanceos a cuatro patas', w:45, how:'A cuatro patas, palmas en el suelo y dedos hacia delante: balancéate adelante y atrás. A mitad de tiempo, gira los dedos hacia las rodillas.'},
+  {n:'Curl de muñeca', w:45, how:'Antebrazo apoyado en el muslo, palma arriba, con la botella o la mancuerna: sube y baja solo con la muñeca. 15 por mano.'},
+  {n:'Curl inverso', w:45, how:'Igual, con la palma hacia abajo y menos peso: esta es la parte débil.'},
+  {n:'Giros con martillo', w:45, how:'Agarra un martillo o una botella por un extremo y gira despacio de palma arriba a palma abajo. Codo pegado al cuerpo.'},
+  {n:'Inclinaciones con martillo', w:40, how:'De pie, brazo estirado abajo con el martillo: sube la punta hacia delante y luego hacia atrás, solo con la muñeca.'},
+  {n:'Escurrir la toalla', w:40, how:'Retuerce una toalla enrollada con todas tus fuerzas, en un sentido y en el otro.'},
+  {n:'Enrollador de muñeca', w:60, how:'Un palo con una cuerda y una botella con agua colgando: brazos al frente, enrolla girando las muñecas y desenrolla despacio.'},
+  {n:'Apretar la pelota', w:40, how:'Aprieta una pelota de tenis a tope 3 segundos y suelta. Alterna manos.'},
+  {n:'Estiramiento de rezo', w:30, how:'Palmas juntas delante del pecho y bájalas hasta notar el estiramiento. Luego junta los dorsos con los dedos hacia abajo.'}
+ ]}
+};
+const BPLAN = [null,'munecas','cuello','nudillos','munecas','cuello','nudillos'];
+const PUNO = ['Cierra los dedos desde las puntas, enrollándolos hacia la palma, hasta que no quede hueco.','Pulgar por fuera, apretando sobre índice y corazón. Nunca dentro del puño.','Golpea con los nudillos de índice y corazón, en línea con el antebrazo: muñeca recta.','Mano suelta en el viaje y aprieta justo en el impacto: llega más rápido y pega más fuerte.'];
+const PROG = [['Semanas 1 y 2','Esterilla gruesa o toalla doblada'],['Semanas 3 y 4','Esterilla fina o alfombra'],['Desde la 5','Suelo firme, siempre sin dolor']];
+const SEG = ['Molestia muscular, sí; dolor en la articulación o el hueso, no. Si duele, para.','Nunca golpees paredes ni superficies duras: el hueso se adapta en semanas, no en días.','Nada de puentes de cuello de luchador sin un entrenador delante.','En el gimnasio, vendas y guantes siempre: el blindaje no los sustituye.','La app alarga los tiempos cada 8 sesiones de cada zona: progresa sin prisa.'];
 const TK = {'1':['1','uno'],'2':['2','dos'],'3':['3','tres'],'4':['4','cuatro'],'5':['5','cinco'],'6':['6','seis'],
  '1c':['1 al cuerpo','uno al cuerpo'],'3c':['3 al cuerpo','tres al cuerpo'],
  baja:['Baja','baja'],media:['Media','media'],alta:['Alta','alta'],frontal:['Frontal','frontal'],rodilla:['Rodilla','rodilla'],codo:['Codo','codo'],
@@ -678,6 +750,13 @@ function minutesOf(r, only) {
  return Math.round(s * 10) / 10;
 }
 const sombraMin = r => minutesOf(r, SOMBRA);
+function blLvl(part) {
+ const id = BL[part].id, n = Object.keys(db.days).filter(k => db.days[k].c && db.days[k].c[id]).length;
+ const l = Math.min(3, 1 + Math.floor(n / 8));
+ return {n, l, next: l < 3 ? l * 8 : null};
+}
+function blSteps(part) { const m = [1, 1.25, 1.5][blLvl(part).l - 1]; return BL[part].steps.map(s => Object.assign({}, s, {w: Math.round(s.w * m / 5) * 5})); }
+function blMin(part) { const st = blSteps(part); return Math.round((st.reduce((a, s) => a + s.w, 0) + (st.length - 1) * BREST) / 60); }
 const fallOn = d => db.pure.falls.some(f => ymd(new Date(f.t)) === d);
 const pureOk = d => db.pure.start != null && !fallOn(d);
 function itemsFor(d) {
@@ -685,6 +764,8 @@ function itemsFor(d) {
  const sm = sombraMin(r);
  out.push({g:'c', id:'min', n:'Mínimo diario: 3 min de sombra', meta: (Math.floor(sm * 10) / 10) + ' de 3 min hechos', done: sm >= 3, auto:1, i:'i-glove'});
  PLAN[dow].d.forEach(id => out.push({g:'c', id, n:D[id].n, meta:D[id].dose, done:!!r.c[id], drill:1, i:CAT[D[id].cat][1]}));
+ const bp = BPLAN[dow];
+ if (bp) out.push({g:'b', id:BL[bp].id, n:'Blindaje de ' + BL[bp].n.toLowerCase(), meta:'Nivel ' + blLvl(bp).l + ' · unos ' + blMin(bp) + ' min guiados', done:!!r.c[BL[bp].id], bl:bp, i:'i-fist'});
  FAITH.forEach(f => out.push({g:'f', id:f.id, n: f.id === 'pr' ? 'Proverbios ' + chap(d) : f.n, meta: f.id === 'pr' ? 'El capítulo del día' : '', done:!!r.f[f.id], i:f.i}));
  if (db.pure.start != null) out.push({g:'f', id:'pure', n:'Día limpio', meta: fallOn(d) ? 'Hoy has caído: vuelve a levantarte' : 'Sin pornografía ni masturbación', done:pureOk(d), auto:1, i:'i-shield'});
  activeHabits().forEach(h => out.push({g:'h', id:h.id, n:h.n, done:!!r.h[h.id], i:h.i || 'i-shield'}));
@@ -779,6 +860,27 @@ const GLOVE = `<svg viewBox="0 0 140 172" class="gl" aria-hidden="true"><defs><l
  <path d="M21 77c-4 5-4 14 1 19" stroke="#ffffff50" stroke-width="3" fill="none" stroke-linecap="round"/>
  <path d="M40 27c11-11 25-15 39-14" stroke="#ffffff66" stroke-width="5" fill="none" stroke-linecap="round"/>
  <path d="M44 106c18 5 40 5 58-1" stroke="#00000040" stroke-width="3" fill="none"/></svg>`;
+const FIST = `<svg viewBox="0 0 230 252" class="fist" role="img" aria-label="Puño vendado: golpea con los nudillos de índice y corazón, con la muñeca recta">
+ <defs><linearGradient id="fb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fffaf0"/><stop offset="1" stop-color="#cdbfa8"/></linearGradient>
+ <linearGradient id="fwr" x1="0" x2="1"><stop offset="0" stop-color="#dd352b"/><stop offset="1" stop-color="#7a130d"/></linearGradient>
+ <radialGradient id="fk"><stop offset="0" stop-color="#ff5a45" stop-opacity=".85"/><stop offset="1" stop-color="#ff5a45" stop-opacity="0"/></radialGradient></defs>
+ <ellipse cx="114" cy="245" rx="70" ry="6" fill="#000" opacity=".5"/>
+ <path d="M60 150h106v86a8 8 0 0 1-8 8H68a8 8 0 0 1-8-8z" fill="url(#fwr)"/>
+ <path d="M60 178l106-14M60 200l106-14M60 222l106-14" stroke="#00000035" stroke-width="3"/>
+ <text x="113" y="226" text-anchor="middle" class="fw">MUÑECA RECTA</text>
+ <rect x="40" y="40" width="148" height="128" rx="34" fill="url(#fb)"/>
+ <path d="M188 74v60c0 18-15 34-34 34h-20c26-6 38-24 38-48V60c8 2 16 8 16 14z" fill="#00000026"/>
+ <rect x="42" y="64" width="36" height="72" rx="16" fill="#f3eadb" stroke="#b8a98f" stroke-width="2"/>
+ <rect x="78" y="60" width="36" height="76" rx="16" fill="#f3eadb" stroke="#b8a98f" stroke-width="2"/>
+ <rect x="114" y="64" width="36" height="72" rx="16" fill="#ebe0cd" stroke="#b8a98f" stroke-width="2"/>
+ <rect x="150" y="74" width="34" height="62" rx="16" fill="#e2d6c1" stroke="#b8a98f" stroke-width="2"/>
+ <rect x="36" y="118" width="100" height="36" rx="18" fill="#e4d8c3" stroke="#b8a98f" stroke-width="2"/>
+ <path d="M112 126h12a8 8 0 0 1 0 16h-12z" fill="#fbf4e8" stroke="#c9bba3" stroke-width="1.5"/>
+ <circle cx="60" cy="50" r="22" fill="url(#fk)"/><circle cx="96" cy="47" r="22" fill="url(#fk)"/>
+ <circle cx="60" cy="50" r="7" fill="#ff4a3a"/><circle cx="96" cy="47" r="7" fill="#ff4a3a"/>
+ <circle cx="132" cy="51" r="5" fill="#b8a98f"/><circle cx="167" cy="60" r="5" fill="#b8a98f"/>
+ <path d="M60 42V28M96 39V28M60 28H96" stroke="#ff6f61" stroke-width="2.5" fill="none"/>
+ <text x="30" y="20" class="fl">Zona de impacto</text></svg>`;
 function crossSVG() {
  const rays = Array.from({length:24}, (_, k) => { const a = k * 15 * Math.PI / 180, c = Math.cos(a), s = Math.sin(a); return `<path d="M${(80 + c * 46).toFixed(1)} ${(78 + s * 46).toFixed(1)}L${(80 + c * 96).toFixed(1)} ${(78 + s * 96).toFixed(1)}"/>`; }).join('');
  const C = 'M68 12H92V50H132V74H92V184H68V74H28V50H68Z';
@@ -803,14 +905,14 @@ function beltSVG(days) {
 }
 
 /* ---------- Vistas ---------- */
-const VIEWS = {hoy:'v-hoy', combate:'v-com', fe:'v-fe', progreso:'v-pro'};
+const VIEWS = {hoy:'v-hoy', combate:'v-com', blindaje:'v-bl', fe:'v-fe', progreso:'v-pro'};
 let view = 'hoy', weekSel = null, libCat = 'all';
 const brand = () => `<div class="brand">${ico('i-cross')}Guerrero<span class="dt">${esc(fmtDate(TODAY))}</span></div>`;
 function itemRow(it) {
- const main = it.drill ? `data-a="drill" data-id="${it.id}"` : it.auto ? `data-a="auto" data-id="${it.id}"` : `data-a="tog" data-g="${it.g}" data-id="${esc(it.id)}"`;
+ const main = it.bl ? `data-a="bl" data-k="${it.bl}"` : it.drill ? `data-a="drill" data-id="${it.id}"` : it.auto ? `data-a="auto" data-id="${it.id}"` : `data-a="tog" data-g="${it.g}" data-id="${esc(it.id)}"`;
  const ck = it.auto ? `<button class="ck" ${main} aria-label="${esc(it.n)}: se marca solo">${ico('i-check')}</button>`
   : `<button class="ck" data-a="tog" data-g="${it.g}" data-id="${esc(it.id)}" aria-pressed="${it.done}" aria-label="Marcar ${esc(it.n)}">${ico('i-check')}</button>`;
- return `<div class="it${it.done ? ' on' : ''}${it.auto ? ' auto' : ''}"><button class="it-m" ${main}><span class="ic">${ico(it.i || 'i-shield')}</span><span class="tx"><b>${esc(it.n)}</b>${it.meta ? `<span>${esc(it.meta)}</span>` : ''}</span>${it.drill ? `<span class="go">${ico('i-next')}</span>` : ''}</button>${ck}</div>`;
+ return `<div class="it${it.done ? ' on' : ''}${it.auto ? ' auto' : ''}"><button class="it-m" ${main}><span class="ic">${ico(it.i || 'i-shield')}</span><span class="tx"><b>${esc(it.n)}</b>${it.meta ? `<span>${esc(it.meta)}</span>` : ''}</span>${it.drill || it.bl ? `<span class="go">${ico('i-next')}</span>` : ''}</button>${ck}</div>`;
 }
 function backBtn() {
  if (!db.back) return `<button class="back" data-a="back">${ico('i-cal')}<span>¿Cuándo vuelves al gimnasio? Pon la fecha</span></button>`;
@@ -830,9 +932,37 @@ function renderHoy() {
    <div class="st"><b>${Math.round(sombraMin(r))}</b><span>min de sombra hoy</span></div>
   </div></div>${backBtn()}</div></header>
   <div class="in"><h2 class="sh">Lo de hoy <small>${done} de ${it.length}</small></h2>
-  ${grp('c', 'Combate · ' + PLAN[dow].n, 'i-glove')}${grp('f', 'Fe', 'i-cross')}${grp('h', 'Disciplina', 'i-shield')}
+  ${grp('c', 'Combate · ' + PLAN[dow].n, 'i-glove')}${grp('b', 'Blindaje', 'i-fist')}${grp('f', 'Fe', 'i-cross')}${grp('h', 'Disciplina', 'i-shield')}
   <div class="verse"><svg class="bg" viewBox="0 0 40 60" aria-hidden="true"><path d="M20 2v56M6 18h28"/></svg><p>${esc(v[0])}</p><cite>${esc(v[1])}</cite></div>
   <p class="note">Versículos de la Reina-Valera 1960. Un día cuenta como ganado si cumples al menos el 70 %.</p></div>`;
+}
+function renderBl() {
+ const dow = parse(TODAY).getDay(), tp = BPLAN[dow], r = day(TODAY);
+ const mon = addDays(parse(TODAY), -((dow + 6) % 7));
+ const week = Array.from({length:7}, (_, k) => { const d = addDays(mon, k), wd = d.getDay(), p = BPLAN[wd], ds = ymd(d), ok = p && db.days[ds] && db.days[ds].c && db.days[ds].c[BL[p].id];
+  return `<div class="wd${ok ? ' on' : ''}${ds === TODAY ? ' td' : ''}">${DOW1[wd]}<small>${p ? BL[p].n.slice(0, 3) : 'Desc.'}</small></div>`; }).join('');
+ const card = part => {
+  const B = BL[part], L = blLvl(part), done = !!r.c[B.id], pct = L.next ? (L.n - (L.l - 1) * 8) / 8 * 100 : 100, left = L.next ? L.next - L.n : 0;
+  return `<div class="blc${part === tp ? ' td' : ''}"><div class="blh"><h3>${B.n}</h3>${part === tp && !done ? '<span class="tag">Hoy</span>' : ''}${done ? `<span class="tag ok">${ico('i-check')}Hecho hoy</span>` : ''}</div>
+   <p>${esc(B.sub)}</p><div class="blm">Nivel ${L.l} · ${L.n} ${plural(L.n, 'sesión', 'sesiones')} · ${B.steps.length} ejercicios · unos ${blMin(part)} min</div>
+   <div class="lvl"><i style="width:${pct}%"></i></div><div class="blm" style="margin-top:4px">${L.next ? `Nivel ${L.l + 1} en ${left} ${plural(left, 'sesión', 'sesiones')} más` : 'Nivel máximo: mantenlo'}</div>
+   <div class="row" style="margin-top:12px"><button class="btn red" data-a="blGo" data-k="${part}">${ico('i-play')}Empezar</button><button class="btn ghost" data-a="bl" data-k="${part}">Ver rutina</button></div></div>`;
+ };
+ const tb = tp ? BL[tp] : null;
+ $('v-bl').innerHTML = `<header class="hero hc"><div class="in">${brand()}
+  <div class="poster pb"><div><span class="pk">${tb ? 'Hoy toca ' + tb.n.toLowerCase() : 'Domingo: descanso del blindaje'}</span><h1>Blindaje</h1>
+   <span class="pm">Cuello, nudillos y muñecas: unos minutos al día para golpear sin romperte</span>
+   ${tb ? (r.c[tb.id] ? `<button class="btn ghost" style="margin-top:14px" data-a="bl" data-k="${tp}">${ico('i-check')}Hecho hoy</button>` : `<button class="btn red" style="margin-top:14px" data-a="blGo" data-k="${tp}">${ico('i-play')}Empezar ${tb.n.toLowerCase()}</button>`) : ''}
+  </div><div>${FIST}</div></div></div></header>
+ <div class="in">
+  <h2 class="sh">Esta semana</h2><div class="week">${week}</div>
+  <p class="note">Muñecas lunes y jueves, cuello martes y viernes, nudillos miércoles y sábado. Cada rutina sale en Hoy el día que toca.</p>
+  <h2 class="sh">Rutinas guiadas</h2>${['cuello','nudillos','munecas'].map(card).join('')}
+  <h2 class="sh">El puño perfecto</h2><ol class="how">${PUNO.map(t => `<li><span>${esc(t)}</span></li>`).join('')}</ol>
+  <h2 class="sh">Flexiones sobre puños</h2><div class="prog3">${PROG.map(([a, b]) => `<div><b>${a}</b><span>${b}</span></div>`).join('')}</div>
+  <p class="note">Endurece el nudillo poco a poco, cambiando de superficie solo cuando la anterior ya no moleste.</p>
+  <h2 class="sh">Seguridad</h2><div class="steps">${SEG.map(t => `<div>${ico('i-shield')}<span>${esc(t)}</span></div>`).join('')}</div>
+ </div>`;
 }
 function nextDrill() { const dow = parse(TODAY).getDay(), r = day(TODAY); return PLAN[dow].d.find(id => !r.c[id]); }
 function renderCom() {
@@ -963,6 +1093,8 @@ function renderPro() {
   <h2 class="sh">Reflejos</h2>
   <div class="panel"><div class="big3"><div><b>${isFinite(rec) ? rec : '—'}</b><span>récord de media (ms)</span></div><div><b>${rxs.length ? rxs[rxs.length - 1].avg : '—'}</b><span>último test (ms)</span></div><div><b>${lastF ? lastF.acc + '%' : '—'}</b><span>acierto en esquiva y finta</span></div></div>
   ${rxs.length ? `<div class="bars">${rxs.map(x => { const d = parse(x.d); return `<div class="br"><span class="lb">${d.getDate()} ${MES3[d.getMonth()]}</span><span class="tr"><i style="width:${Math.max(4, Math.min(100, (600 - x.avg) / 4))}%"></i></span><span class="v">${x.avg} ms</span></div>`; }).join('')}</div><p class="note">Barra más larga, más rápido. Compite contigo: el móvil añade algunos milisegundos.</p>` : '<p class="empty">Haz el test de reacción en Combate para ver tu evolución.</p>'}</div>
+  <h2 class="sh">Blindaje</h2>
+  <div class="panel"><div class="big3" style="margin-bottom:0">${['cuello','nudillos','munecas'].map(p => { const L = blLvl(p); return `<div><b>${L.n}</b><span>${BL[p].n.toLowerCase()} · nivel ${L.l}</span></div>`; }).join('')}</div><p class="note">Sesiones hechas de cada zona.</p></div>
   <h2 class="sh">Pureza</h2>
   <div class="panel"><div class="big3"><div><b>${pd ? pd.d : '—'}</b><span>días ahora</span></div><div><b>${best}</b><span>mejor racha</span></div><div><b>${db.pure.wins.length}</b><span>batallas ganadas</span></div></div>
   ${trig.length ? `<div class="grp" style="margin-top:0">Lo que más te hace caer</div><div class="bars">${trig.map(([t, n]) => `<div class="br w"><span class="lb">${esc(t)}</span><span class="tr"><i style="width:${n / tmax * 100}%"></i></span><span class="v">${n}</span></div>`).join('')}</div><p class="note">${f30} ${plural(f30, 'caída', 'caídas')} en los últimos 30 días. Conocer al rival es media pelea.</p>` : '<p class="empty">Sin caídas registradas. Sigue así.</p>'}</div>
@@ -972,7 +1104,7 @@ function renderPro() {
   <div class="panel"><p class="empty" style="margin-bottom:12px">Tus datos se guardan en tu cuenta de Claude y en este navegador. Con una copia puedes pasarlos a otro sitio.</p><button class="btn wide" data-a="backup">${ico('i-copy')}Copia de seguridad</button></div>
  </div>`;
 }
-function render() { ({hoy:renderHoy, combate:renderCom, fe:renderFe, progreso:renderPro})[view](); }
+function render() { ({hoy:renderHoy, combate:renderCom, blindaje:renderBl, fe:renderFe, progreso:renderPro})[view](); }
 function show(v) {
  if (!VIEWS[v]) v = 'hoy';
  const changed = v !== view; view = v;
@@ -996,6 +1128,21 @@ function drillSheet(id) {
   <ol class="how">${d.how.map(s => `<li><span>${esc(s)}</span></li>`).join('')}</ol>
   ${d.cues.length ? `<ul class="cues">${d.cues.map(s => `<li>${esc(s)}</li>`).join('')}</ul>` : ''}
   <div class="acts">${main}<button class="btn ${done ? 'ghost' : main ? 'ghost' : 'red'} wide" data-a="tog" data-g="c" data-id="${id}" data-close="1">${ico('i-check')}${done ? 'Hecho · desmarcar' : 'Marcar como hecho'}</button></div>`);
+}
+
+function blSheet(part) {
+ const B = BL[part], st = blSteps(part), L = blLvl(part), done = !!day(TODAY).c[B.id];
+ sheet(`<span class="sh-k">Blindaje · nivel ${L.l}</span><h3>${B.n}</h3><div class="sh-d">${st.length} ejercicios · unos ${blMin(part)} min · ${BREST} s para cambiar entre uno y otro</div>
+  <div class="list" style="margin-top:14px">${st.map((s, i) => `<button class="exr" data-a="blEx" data-k="${part}" data-i="${i}"><b>${i + 1}</b><span>${esc(s.n)}</span><em>${s.w} s</em></button>`).join('')}</div>
+  <span class="lbl">Material</span><p style="margin:0">${esc(B.eq)}</p>
+  <div class="acts"><button class="btn red wide" data-a="blGo" data-k="${part}">${ico('i-play')}Empezar la rutina guiada</button>
+  <button class="btn ghost wide" data-a="tog" data-g="b" data-id="${B.id}" data-close="1">${ico('i-check')}${done ? 'Hecho · desmarcar' : 'Marcar como hecho'}</button></div>`);
+}
+function blExSheet(part, i) {
+ const B = BL[part], s = blSteps(part)[i];
+ sheet(`<span class="sh-k">${B.n} · ejercicio ${i + 1} de ${B.steps.length}</span><h3>${esc(s.n)}</h3><div class="sh-d">${s.w} segundos</div>
+  <p style="font-size:18px;line-height:1.5">${esc(s.how)}</p>
+  <div class="acts"><button class="btn ghost wide" data-a="bl" data-k="${part}">${ico('i-prev')}Volver a la rutina</button></div>`);
 }
 
 /* ---------- Temporizador ---------- */
@@ -1022,13 +1169,16 @@ function startTimer(o) {
  // o: {title, r, w, s, call (cfg o null), drill, from}
  ac(); wake(true);
  if (T) stopTimer(false);
+ if (o.steps) { o.r = o.steps.length; o.w = 0; }
+ $('rgHow').textContent = o.steps ? o.steps[0].how : '';
  T = {o, ph:'prep', rd:1, dur:10000, end:Date.now() + 10000, worked:0, done:0, next:0, warn:false, last:Date.now(), paused:false, cd:null, lastCall:null};
  $('ring').hidden = false; $('rgLive').hidden = false; $('rgEnd').hidden = true; $('rgBtns').hidden = false;
  $('ring').className = 'full ring prep'; $('rgTitle').textContent = o.title;
  $('rgPause').innerHTML = ico('i-pause') + 'Pausa';
  document.body.classList.add('lock');
- setCall(o.call ? (o.call.mode === 'mma' ? 'MMA · ' : 'Kickboxing · ') + ({b:'básico', m:'medio', p:'avanzado'}[o.call.lvl]) : 'En guardia');
+ setCall(o.call ? (o.call.mode === 'mma' ? 'MMA · ' : 'Kickboxing · ') + ({b:'básico', m:'medio', p:'avanzado'}[o.call.lvl]) : o.steps ? 'Primero: ' + o.steps[0].n : 'En guardia');
  if (o.call) say('En guardia. Empezamos en diez segundos');
+ else if (o.steps) say('Primero, ' + o.steps[0].n);
  tick(); T.iv = setInterval(tick, 100);
 }
 function tick() {
@@ -1047,14 +1197,16 @@ function tick() {
  const sec = Math.ceil(left / 1000);
  $('rgTm').textContent = mmss(sec);
  $('rgArc').setAttribute('stroke-dasharray', (left / T.dur * 100).toFixed(2) + ' 100');
- $('rgPh').textContent = T.ph === 'prep' ? 'Prepárate' : T.ph === 'work' ? (T.o.call ? 'A pelear' : 'Asalto') : 'Descanso';
- $('rgRd').textContent = T.o.r > 1 ? `Asalto ${T.rd} de ${T.o.r}` : (T.o.title || '');
+ $('rgPh').textContent = T.ph === 'prep' ? 'Prepárate' : T.ph === 'work' ? (T.o.call ? 'A pelear' : T.o.steps ? 'A trabajar' : 'Asalto') : T.o.steps ? 'Cambia' : 'Descanso';
+ $('rgRd').textContent = T.o.steps ? `Ejercicio ${T.rd} de ${T.o.r}` : T.o.r > 1 ? `Asalto ${T.rd} de ${T.o.r}` : (T.o.title || '');
 }
 function advance(now) {
  if (T.ph === 'prep' || T.ph === 'rest') {
-  T.ph = 'work'; T.dur = T.o.w * 1000; T.end = now + T.dur; T.warn = false; T.next = now + 1600; T.cd = null;
+  const st = T.o.steps ? T.o.steps[T.rd - 1] : null;
+  T.ph = 'work'; T.dur = (st ? st.w : T.o.w) * 1000; T.end = now + T.dur; T.warn = false; T.next = now + 1600; T.cd = null;
   $('ring').className = 'full ring work'; bell(1); vib(300);
-  setCall(T.o.call ? '' : '¡A trabajar!');
+  if (st) { setCall(st.n); $('rgHow').textContent = st.how; }
+  else setCall(T.o.call ? '' : '¡A trabajar!');
   if (T.o.call) say('¡Tiempo!');
  } else if (T.ph === 'work') {
   T.done++; bell(3); vib([200, 100, 200]);
@@ -1062,7 +1214,8 @@ function advance(now) {
   T.rd++;
   T.ph = 'rest'; T.dur = Math.max(1, T.o.s) * 1000; T.end = now + (T.o.s > 0 ? T.o.s * 1000 : 0); T.cd = null;
   $('ring').className = 'full ring rest';
-  setCall(T.o.s > 0 ? 'Descansa · respira por la nariz' : '');
+  if (T.o.steps) { const nx = T.o.steps[T.rd - 1]; setCall('Siguiente: ' + nx.n); $('rgHow').textContent = nx.how; say('Siguiente, ' + nx.n); }
+  else setCall(T.o.s > 0 ? 'Descansa · respira por la nariz' : '');
   if (T.o.call && T.o.s > 0) say('Descanso. Respira.');
  }
 }
@@ -1070,7 +1223,7 @@ function stopTimer(full) {
  if (!T) return;
  clearInterval(T.iv);
  try { speechSynthesis.cancel(); } catch (e) {}
- const o = T.o, min = Math.round(T.worked / 6000) / 10, rounds = T.done, planned = o.r * o.w / 60;
+ const o = T.o, min = Math.round(T.worked / 6000) / 10, rounds = T.done, planned = o.steps ? o.steps.reduce((a, x) => a + x.w, 0) / 60 : o.r * o.w / 60;
  T = null; wake(false);
  if (min >= 0.25 && o.drill) {
   const r = day(TODAY, true);
@@ -1082,7 +1235,8 @@ function stopTimer(full) {
  if (min < 0.25 && !full) { closeRing(); return; }
  const v = o.drill && SOMBRA.has(o.drill) ? VS[0] : pickOne(VS.filter(x => x[2] === 'f' || x[2] === 'd'));
  $('ring').className = 'full ring end'; $('rgLive').hidden = true; $('rgBtns').hidden = true; $('rgEnd').hidden = false;
- $('rgEnd').innerHTML = `<h2>${full ? 'Terminado' : 'Buen trabajo'}</h2><p>${rounds} ${plural(rounds, 'asalto', 'asaltos')} · ${min} min de trabajo${o.from === 'sos' ? ' · la ola ya está bajando' : ''}</p>
+ const un = o.steps ? ['ejercicio', 'ejercicios'] : ['asalto', 'asaltos'];
+ $('rgEnd').innerHTML = `<h2>${full ? 'Terminado' : 'Buen trabajo'}</h2><p>${rounds} ${plural(rounds, un[0], un[1])} · ${min} min de trabajo${o.from === 'sos' ? ' · la ola ya está bajando' : ''}</p>
   <div class="verse" style="text-align:left"><p>${esc(v[0])}</p><cite>${esc(v[1])}</cite></div>
   <div class="row" style="margin-top:18px"><button class="btn red wide" data-a="rgClose">Cerrar</button></div>`;
  if (full) bell(1);
@@ -1239,7 +1393,7 @@ function backupSheet() {
 
 /* ---------- Acciones ---------- */
 function toggle(g, id) {
- const r = day(TODAY, true), m = g === 'c' ? r.c : g === 'f' ? r.f : r.h;
+ const r = day(TODAY, true), m = g === 'f' ? r.f : g === 'h' ? r.h : r.c;
  const before = score(TODAY);
  if (m[id]) delete m[id]; else { m[id] = 1; vib(15); }
  save();
@@ -1251,6 +1405,9 @@ const ACT = {
  tab: b => { const v = b.dataset.v; if (location.hash.slice(1) !== v) location.hash = v; else show(v); },
  tog: b => { toggle(b.dataset.g, b.dataset.id); if (b.dataset.close) closeSheet(); render(); },
  drill: b => drillSheet(b.dataset.id),
+ bl: b => blSheet(b.dataset.k),
+ blEx: b => blExSheet(b.dataset.k, +b.dataset.i),
+ blGo: b => { const p = b.dataset.k, B = BL[p]; closeSheet(); startTimer({title:'Blindaje · ' + B.n, steps:blSteps(p), s:BREST, call:null, drill:B.id}); },
  auto: b => { if (b.dataset.id === 'pure') { location.hash = 'fe'; } else ACT.quick(); },
  quick: () => startTimer({title:'Un asalto de sombra', r:1, w:180, s:0, call:shadowCfg(), drill:'sv'}),
  drillGo: b => {
