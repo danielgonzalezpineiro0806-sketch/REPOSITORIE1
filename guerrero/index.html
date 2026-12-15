@@ -513,6 +513,12 @@ const DR = [
  {id:'ag', cat:'pies', n:'Agilidad progresiva', dose:'4 asaltos de 1 min', min:6, t:{r:4,w:60,s:45},
   how:['Pies rápidos: en guardia, pasos muy cortos en el sitio a tope 10 segundos y para en seco.','Adelante y atrás: pon dos objetos a 3 metros y ve de uno a otro en guardia, sin cruzar los pies.','Lateral: lo mismo de lado, como si cortaras el ring.','Cuando todo eso vaya bien, cambios de dirección: toca el objeto, frena bajando la cadera y sal hacia otro lado. Primero al 50 % y más rápido cada semana.'],
   cues:['Frena con la cadera y la pierna entera, no solo con la rodilla','Rodilla sobre el pie','Pasos cortos y rápidos','Las manos siempre arriba']},
+ {id:'ar', cat:'reflejos', n:'Agilidad reactiva con voz', dose:'4 asaltos de 1 min: la voz canta la dirección', min:7, shadow:{focus:'agil',rounds:4,work:60,rest:45},
+  how:['En guardia en el centro de un espacio libre de unos 3 × 3 metros.','La voz canta una dirección: explota 2 o 3 pasos hacia allí, frena en seco en guardia y vuelve al centro.','Si después canta golpes, frena y lánzalos: reaccionas, te mueves y golpeas en un solo tiempo.','Sube el nivel de la sombra para que las órdenes lleguen más rápido.'],
+  cues:['Reacciona a la voz, no adivines','Frena con la cadera baja y la rodilla sobre el pie','Manos arriba siempre','Pasos cortos y explosivos']},
+ {id:'pl', cat:'pies', n:'Pliometría y frenadas', dose:'4 bloques de saltos, sprints y frenadas', min:10,
+  how:['Saltos a una pierna hacia delante: 3 seguidos y clava el último. 5 por pierna.','Patinador largo: salto lateral de una pierna a la otra y aguanta la caída. 6 por lado.','Sprint de 5 metros y frena en seco en guardia en dos pasos. 6 veces.','Sprint, frena y cambia de dirección, a 45° y a 90°. 6 por lado.'],
+  cues:['Frena bajando la cadera','Rodilla sobre el pie, nunca hacia dentro','Para si pierdes la técnica','Empieza por la pierna operada']},
  {id:'tl', cat:'sombra', n:'Asaltos libres', dose:'Temporizador con campana, sin voz', min:9, t:{r:3,w:180,s:60}, hide:true, how:[], cues:[]},
  {id:'cn', cat:'lucha', n:'Cambio de nivel', dose:'3 series de 10', min:4,
   how:['Desde tu guardia, flexiona las rodillas y baja la cadera de golpe, sin inclinar la espalda.','Cabeza arriba, mirando al pecho del rival imaginario. Codos pegados, manos delante.','Sube a la guardia al instante. Es un gesto corto y explosivo.'],
@@ -566,13 +572,13 @@ const SOMBRA = new Set(['sl','sv','sm','ed','tl','sa']);
 // Rodilla (LCA y menisco): etapa desde la que vuelve cada ejercicio (1 a 3; 4 es el alta)
 const KST = [
  ['Protección','Hasta los 6 meses','Sin patadas, saltos, pivotes ni rodilla al suelo. Trabajas manos, reflejos, blindaje y técnica con la cabeza.'],
- ['Agilidad','De 6 a 8 meses','Vuelven los pies, la agilidad, los aterrizajes, la comba suave, las patadas técnicas al 50 % y los cambios de nivel hasta media sentadilla, con fuerza a una pierna dos días por semana. Todavía nada de rodilla al suelo, sprawl ni derribos completos.'],
+ ['Agilidad','De 6 a 8 meses','Saltos, frenadas, cambios de dirección y comba, como ya haces con el fisio, y agilidad reactiva con voz. Patadas subiendo la potencia cada semana, cambios de nivel hasta media sentadilla y fuerza a una pierna dos días por semana. Todavía nada de rodilla al suelo, sprawl ni derribos completos: cuando el fisio te deje apoyar la rodilla y bajar a fondo, pasa a la etapa 3.'],
  ['Contacto','De 8 a 10 meses','Vuelven la rodilla al suelo, la doble pierna, el sprawl y la levantada técnica: al 50 % y sobre colchoneta, subiendo cada semana si la rodilla no se hincha al día siguiente.'],
  ['Alta','Desde los 9 meses y con el visto bueno','Plan completo. Dos días por semana sale la prevención de rodilla: el riesgo de volver a romperse es más alto en los dos primeros años.']
 ];
-const KMIN = {cn:2, pa:2, cb:2, mv:2, at:2, ag:2, sm:3, rd:3, pc:3, dp:3, ge:3, sp:3, lt:3, bs:3};
+const KMIN = {cn:2, pa:2, cb:2, mv:2, at:2, ag:2, ar:2, pl:2, sm:3, rd:3, pc:3, dp:3, ge:3, sp:3, lt:3, bs:3};
 const kOk = id => (KMIN[id] || 1) <= db.kst;
-const KW2 = {cn:'Etapa 2: cambio de nivel solo hasta media sentadilla y sin apoyar la rodilla.', pa:'Etapa 2: pivotes suaves y a ritmo controlado. Los cambios de dirección bruscos llegan en la etapa 3.', cb:'Etapa 2: saltos bajos a dos pies. Empieza con 2 asaltos de 2 minutos y sube si la rodilla no se hincha al día siguiente.', mv:'Etapa 2: sin forzar la sentadilla profunda ni la postura 90/90 si molestan.', at:'Etapa 2: empieza con los saltos a dos piernas. Los de una pierna, cuando el fisio te deje.', ag:'Etapa 2: empieza por adelante, atrás y lateral. Los cambios de dirección, al 50 % y subiendo cada semana.'};
+const KW2 = {cn:'Etapa 2: cambio de nivel solo hasta media sentadilla y sin apoyar la rodilla.', mv:'Etapa 2: sin forzar la sentadilla profunda ni la postura 90/90 si molestan.'};
 const KNEE_BAD = {1: new Set(['baja','media','alta','frontal','rodilla','doble','simple','sprawl','arriba','nivel','chequea','cambio','pivota']), 2: new Set(['doble','simple','sprawl','arriba','nivel'])};
 const opMonths = () => db.op ? (parse(TODAY) - parse(db.op)) / DAYMS / 30.44 : null;
 const fmtM = m => String(Math.round(m * 2) / 2).replace('.', ',');
@@ -593,7 +599,7 @@ const rtsCount = () => [RTS.filter(x => rtsOk(x[0])).length, RTS.length];
 const PLAN = [
  {n:'Descanso activo', d:['mv','sl','vi']},
  {n:'Técnica y derribos', d:['sl','cn','rd','dp','sp']},
- {n:'Reflejos y pies', d:['rs','rf','pa','ed','pt']},
+ {n:'Reflejos y pies', d:['rs','rf','pa','ed','ar']},
  {n:'Combos y potencia', d:['sv','rb','fe','co']},
  {n:'Lucha', d:['cn','pc','ge','sp','lt']},
  {n:'Velocidad y reflejos', d:['rs','rb','sv','rf','cb']},
@@ -651,17 +657,17 @@ const PLAN_K = [
 const PLAN_2 = [
  {n:'Descanso activo', d:['mvs','sl','vd']},
  {n:'Técnica y pierna', d:['sl','sv','cn','fp']},
- {n:'Reflejos y pies', d:['rs','rf','ag','ed','mh']},
- {n:'Combos y saltos', d:['sv','rb','at','fe','co']},
+ {n:'Reflejos y pies', d:['rs','rf','ar','ed','mh']},
+ {n:'Combos y saltos', d:['sv','rb','pl','fe','co']},
  {n:'Lucha de pie', d:['cn','mdp','fp','vd']},
- {n:'Velocidad y agilidad', d:['rs','rb','ag','cb','rf']},
- {n:'Asalto de pie', d:['sa','at','pt']}
+ {n:'Velocidad y agilidad', d:['rs','ar','rb','pa','cb']},
+ {n:'Asalto de pie', d:['sa','ag','pt']}
 ];
 const PLAN_3 = [
  {n:'Descanso activo', d:['mv','sl','vi']},
  {n:'Técnica y derribos', d:['sl','cn','rd','dp','fp']},
- {n:'Reflejos y pies', d:['rs','rf','pa','ed','ag']},
- {n:'Combos y saltos', d:['sv','rb','at','fe','co']},
+ {n:'Reflejos y pies', d:['rs','rf','pa','ed','ar']},
+ {n:'Combos y saltos', d:['sv','rb','pl','fe','co']},
  {n:'Lucha', d:['cn','pc','ge','sp','lt']},
  {n:'Velocidad y reflejos', d:['rs','rb','sv','rf','cb']},
  {n:'Asalto MMA', d:['sm','fp']}
@@ -679,6 +685,7 @@ const TK = {'1':['1','uno'],'2':['2','dos'],'3':['3','tres'],'4':['4','cuatro'],
  baja:['Baja','baja'],media:['Media','media'],alta:['Alta','alta'],frontal:['Frontal','frontal'],rodilla:['Rodilla','rodilla'],codo:['Codo','codo'],
  doble:['Doble pierna','doble pierna'],simple:['Simple pierna','simple pierna'],sprawl:['Sprawl','sprawl'],arriba:['Levántate','levántate'],nivel:['Cambio de nivel','nivel'],
  finta:['Finta','finta'],angulo:['Ángulo','ángulo'],cambio:['Cambio de guardia','cambio de guardia'],clinch:['Clinch','clinch'],
+ adel:['Adelante','adelante'],izl:['Izquierda','izquierda'],del:['Derecha','derecha'],dgi:['Diagonal izquierda','diagonal izquierda'],dgd:['Diagonal derecha','diagonal derecha'],
  izq:['Esquiva izquierda','esquiva izquierda'],der:['Esquiva derecha','esquiva derecha'],agacha:['Agacha','agacha'],bloquea:['Bloquea','bloquea'],chequea:['Chequea','chequea'],atras:['Atrás','atrás'],pivota:['Pivota','pivota']};
 const CB = {
  atk:{b:['1','1-2','1-1-2','1-2-3','2-3-2','1-2-baja','frontal','baja','1-3','1c-2','media','1-2-media'],
@@ -691,8 +698,11 @@ const CB = {
       m:['izq-2','der-1','bloquea-2','chequea-2','agacha-3','atras-2','izq-3-2','pivota-1-2'],
       p:['izq-3-2-baja','agacha-3-2','chequea-2-3-baja','bloquea-3-2-angulo','der-1-2-3','atras-2-3-media']}
 };
+const AGIL = {b:['adel','atras','izl','del'],
+ m:['izl','del','dgi','dgd','adel-1-2','atras-angulo','izl-2','del-1','izl-del','adel-atras'],
+ p:['izl-del-izl','dgi-atras-1-2','adel-atras-adel','dgd-2-3','del-izl-1-2-3','atras-dgi-2','izl-1-2-del']};
 const LEG = [['1','Jab'],['2','Directo'],['3','Gancho de delante'],['4','Gancho de atrás'],['5','Uppercut de delante'],['6','Uppercut de atrás']];
-const WORDS = [['Baja / media / alta','Patada a la pierna, al cuerpo o a la cabeza'],['Frontal','Patada frontal (teep) para frenar'],['Rodilla · codo','Codo solo en modo MMA'],['Doble / simple pierna','Derribo: cambio de nivel y entrada'],['Sprawl · levántate','Defensa del derribo y vuelta de pie'],['Esquiva izquierda / derecha','Mueve la cabeza fuera de la línea'],['Agacha · bloquea','Rodar bajo el gancho o cubrirte'],['Chequea','Levanta la espinilla ante la patada baja'],['Ángulo · pivota','Sal de la línea del rival'],['Finta','Amaga y golpea lo siguiente']];
+const WORDS = [['Baja / media / alta','Patada a la pierna, al cuerpo o a la cabeza'],['Frontal','Patada frontal (teep) para frenar'],['Rodilla · codo','Codo solo en modo MMA'],['Doble / simple pierna','Derribo: cambio de nivel y entrada'],['Sprawl · levántate','Defensa del derribo y vuelta de pie'],['Esquiva izquierda / derecha','Mueve la cabeza fuera de la línea'],['Agacha · bloquea','Rodar bajo el gancho o cubrirte'],['Chequea','Levanta la espinilla ante la patada baja'],['Ángulo · pivota','Sal de la línea del rival'],['Finta','Amaga y golpea lo siguiente'],['Adelante / atrás / izquierda / derecha','Agilidad reactiva: explota hacia allí y frena']];
 
 /* ---------- Contenido: fe ---------- */
 const FAITH = [{id:'om', n:'Oración de la mañana', i:'i-sun'},{id:'pr', n:'Proverbios', i:'i-book'},{id:'on', n:'Oración de la noche y examen', i:'i-moon'}];
@@ -1165,7 +1175,7 @@ function renderCom() {
    <div><label>Duración del asalto</label><div class="chips">${[[60,'1 min'],[120,'2 min'],[180,'3 min'],[300,'5 min']].map(([v, t]) => chip('work', v, t)).join('')}</div></div>
    <div><label>Descanso</label><div class="chips">${[[30,'30 s'],[45,'45 s'],[60,'1 min']].map(([v, t]) => chip('rest', v, t)).join('')}</div></div>
    <div><label>Voz</label><div class="chips">${chip('voice', true, 'Con voz')}${chip('voice', false, 'Solo texto')}</div></div>
-   ${db.kst < 4 ? `<p class="note" style="margin:0">${['', 'Rodilla en etapa 1: la voz solo canta puños y defensas de tronco, sin patadas, rodillas ni derribos.', 'Rodilla en etapa 2: la voz canta patadas (hazlas al 50 %, sin potencia), pero no derribos ni sprawl.', 'Rodilla en etapa 3: derribos y sprawl al 50 % y sobre colchoneta. Sube poco a poco.'][db.kst]}</p>` : ''}
+   ${db.kst < 4 ? `<p class="note" style="margin:0">${['', 'Rodilla en etapa 1: la voz solo canta puños y defensas de tronco, sin patadas, rodillas ni derribos.', 'Rodilla en etapa 2: la voz canta patadas (sube la potencia poco a poco), pero no derribos ni sprawl.', 'Rodilla en etapa 3: derribos y sprawl al 50 % y sobre colchoneta. Sube poco a poco.'][db.kst]}</p>` : ''}
    <button class="btn red wide" data-a="shadowGo">${ico('i-play')}Empezar sombra</button>
   </div>
   <h2 class="sh">La semana</h2>
@@ -1297,7 +1307,7 @@ function drillSheet(id) {
  const k = db.kst, kw = k === 4 ? '' : !kOk(id) ? `Rodilla en etapa ${k}: este ejercicio vuelve en la etapa ${KMIN[id]}. Repasa la técnica con la cabeza, pero no lo hagas todavía.`
   : k === 3 && KMIN[id] === 3 ? 'Etapa 3: vuelve a este ejercicio al 50 % y sobre colchoneta. Sube cada semana si la rodilla no se hincha al día siguiente.'
   : k === 2 && KW2[id] ? KW2[id]
-  : SOMBRA.has(id) ? ['', 'Etapa 1: pasos cortos, sin pivotar fuerte ni patear. Si molesta, haz la sombra con los pies quietos.', 'Etapa 2: patadas al 50 %, sin potencia y girando bien el pie de apoyo. Sin cambios de nivel ni sprawl.', ''][k] : '';
+  : SOMBRA.has(id) ? ['', 'Etapa 1: pasos cortos, sin pivotar fuerte ni patear. Si molesta, haz la sombra con los pies quietos.', 'Etapa 2: patadas subiendo la potencia cada semana y girando bien el pie de apoyo. Sin derribos ni sprawl.', ''][k] : '';
  sheet(`<span class="sh-k">${CAT[d.cat][0]}</span><h3>${esc(d.n)}</h3><div class="sh-d">${esc(d.dose)} · unos ${d.min} min</div>${kw ? `<div class="warn">${ico('i-shield')}<span>${kw}</span></div>` : ''}
   <ol class="how">${d.how.map(s => `<li><span>${esc(s)}</span></li>`).join('')}</ol>
   ${d.cues.length ? `<ul class="cues">${d.cues.map(s => `<li>${esc(s)}</li>`).join('')}</ul>` : ''}
@@ -1324,6 +1334,7 @@ let T = null;
 function shadowCfg(over) { return Object.assign({}, db.shadow, over || {}); }
 function pool(c) {
  const L = c.lvl === 'b' ? ['b'] : c.lvl === 'm' ? ['b','m','m'] : ['m','p','p'];
+ if (c.focus === 'agil') return L.flatMap(l => AGIL[l]);
  const take = k => L.flatMap(l => CB[k][l]);
  let atk = take('atk'); if (c.mode === 'mma') atk = atk.concat(take('mma'), take('mma'));
  let def = take('def'); if (c.mode === 'mma') def = def.concat(['sprawl','sprawl-arriba']);
@@ -1339,7 +1350,7 @@ function callout(c, last) {
  const t = s.split('-').map(k => TK[k] || [k, k]);
  return {s, d:t.map(x => x[0]).join(' · '), v:t.map(x => x[1]).join(', '), n:t.length};
 }
-const gap = (c, n) => ({b:5200, m:3800, p:2700}[c.lvl] || 3800) + n * 380 + rnd(-500, 900);
+const gap = (c, n) => c.focus === 'agil' ? ({b:2800, m:2300, p:1800}[c.lvl] || 2300) + n * 350 + rnd(-300, 700) : ({b:5200, m:3800, p:2700}[c.lvl] || 3800) + n * 380 + rnd(-500, 900);
 function setCall(txt) { const el = $('rgCall'); el.textContent = txt; el.classList.remove('fl'); void el.offsetWidth; el.classList.add('fl'); }
 function startTimer(o) {
  // o: {title, r, w, s, call (cfg o null), drill, from}
@@ -1352,7 +1363,7 @@ function startTimer(o) {
  $('ring').className = 'full ring prep'; $('rgTitle').textContent = o.title;
  $('rgPause').innerHTML = ico('i-pause') + 'Pausa';
  document.body.classList.add('lock');
- setCall(o.call ? (o.call.mode === 'mma' ? 'MMA · ' : 'Kickboxing · ') + ({b:'básico', m:'medio', p:'avanzado'}[o.call.lvl]) : o.steps ? 'Primero: ' + o.steps[0].n : 'En guardia');
+ setCall(o.call ? (o.call.focus === 'agil' ? 'Agilidad · ' : o.call.mode === 'mma' ? 'MMA · ' : 'Kickboxing · ') + ({b:'básico', m:'medio', p:'avanzado'}[o.call.lvl]) : o.steps ? 'Primero: ' + o.steps[0].n : 'En guardia');
  if (o.call) say('En guardia. Empezamos en diez segundos');
  else if (o.steps) say('Primero, ' + o.steps[0].n);
  tick(); T.iv = setInterval(tick, 100);
