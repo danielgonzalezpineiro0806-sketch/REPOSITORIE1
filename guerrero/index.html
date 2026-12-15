@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Guerrero</title>
-<meta name="claude:search" content="App diaria de entrenamiento y fe con estética de cartel de MMA: sombra guiada por voz con combinaciones, temporizador de asaltos con campana, tests de reflejos, ejercicios de derribo y rodilla al suelo para la doble pierna, y plan semanal. La pestaña Blindaje trae rutinas guiadas para fortalecer cuello, nudillos y muñecas con niveles. Otra pestaña lleva la vida cristiana: contador de días limpio con cinturones, botón de emergencia ante la tentación, Proverbios del día, oración guiada y hábitos de disciplina. Fondo negro, rojo sangre, malla de jaula octogonal y cruces.">
+<meta name="claude:search" content="App diaria de entrenamiento y fe con estética de cartel de MMA: plan por fases hasta la vuelta con modo rodilla y objetivos, sombra guiada por voz con combinaciones, temporizador de asaltos con campana, tests de reflejos, ejercicios de derribo y rodilla al suelo para la doble pierna, y plan semanal. La pestaña Blindaje trae rutinas guiadas para fortalecer cuello, nudillos y muñecas con niveles. Otra pestaña lleva la vida cristiana: contador de días limpio con cinturones, botón de emergencia ante la tentación, Proverbios del día, oración guiada y hábitos de disciplina. Fondo negro, rojo sangre, malla de jaula octogonal y cruces.">
 <meta name="theme-color" content="#0b0b0d">
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -274,6 +274,22 @@ textarea{min-height:110px;resize:vertical;font-size:14px}
 .pdots{display:flex;gap:5px;margin:12px 0}
 .pdots i{flex:1;height:5px;border-radius:2px;background:var(--s3)}
 .pdots i.on{background:var(--redt)}
+/* Vuelta y rodilla */
+.phs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.phs div{border-radius:12px;padding:10px;min-width:0;background:var(--s2);border:1px solid var(--line)}
+.phs b{display:block;font:700 14px var(--fc);color:var(--mute)}
+.phs span{display:block;font:400 clamp(15px,4.3vw,19px)/1.1 var(--fd);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-transform:uppercase;color:var(--mute)}
+.phs .on{background:var(--red);border-color:var(--red)}
+.phs .on b,.phs .on span{color:#fff}
+.phs .pa span{color:var(--ink)}
+.goal{padding:12px 0;border-top:1px solid var(--line)}
+.goal:first-child{border-top:0;padding-top:0}
+.goal .gt{display:flex;align-items:baseline;gap:10px}
+.goal .gt b{font:400 20px var(--fd);text-transform:uppercase}
+.goal .gt em{margin-left:auto;font:700 17px var(--fc);font-style:normal;color:var(--redt);white-space:nowrap}
+.goal .gs{font-size:14px;color:var(--mute)}
+.warn{display:flex;gap:10px;align-items:flex-start;margin-top:14px;padding:12px 14px;border-radius:12px;background:#2a1512;border:1px solid #6a241c;font-size:15px;line-height:1.4}
+.warn svg{color:var(--redt);margin-top:1px}
 /* Blindaje */
 .fist{width:100%;height:auto;display:block;filter:drop-shadow(0 10px 18px #0009)}
 .fist .fl{font:700 23px var(--fc);fill:#ff6f61}
@@ -430,7 +446,7 @@ let TODAY = ymd(new Date());
 const plural = (n, a, b) => n === 1 ? a : b;
 
 /* ---------- Contenido: combate ---------- */
-const CAT = {blindaje:['Blindaje','i-fist'], sombra:['Sombra','i-glove'], lucha:['Derribos','i-down'], reflejos:['Reflejos','i-bolt'], pies:['Pies','i-feet'], velocidad:['Velocidad','i-fast'], fuerza:['Fuerza','i-dumb'], movilidad:['Movilidad','i-move']};
+const CAT = {blindaje:['Blindaje','i-fist'], tecnica:['Técnica','i-eye'], sombra:['Sombra','i-glove'], lucha:['Derribos','i-down'], reflejos:['Reflejos','i-bolt'], pies:['Pies','i-feet'], velocidad:['Velocidad','i-fast'], fuerza:['Fuerza','i-dumb'], movilidad:['Movilidad','i-move']};
 const DR = [
  {id:'sl', cat:'sombra', n:'Sombra técnica lenta', dose:'2 asaltos de 3 min al 50 % de velocidad', min:7, t:{r:2,w:180,s:60},
   how:['Ponte frente a un espejo o al reflejo de una ventana. Guardia alta y mentón abajo.','Lanza cada golpe despacio y vuelve por el mismo camino a la guardia.','Gira cadera y pie en directos, ganchos y patadas. Exhala con cada golpe.','Entre combinaciones muévete: nunca te quedes plantado.'],
@@ -447,6 +463,27 @@ const DR = [
  {id:'bc', cat:'blindaje', n:'Blindaje de cuello', dose:'Rutina guiada', min:8, hide:true, how:[], cues:[]},
  {id:'bn', cat:'blindaje', n:'Blindaje de nudillos', dose:'Rutina guiada', min:6, hide:true, how:[], cues:[]},
  {id:'bm', cat:'blindaje', n:'Blindaje de muñecas', dose:'Rutina guiada', min:8, hide:true, how:[], cues:[]},
+ {id:'sa', cat:'sombra', n:'Cinco asaltos de manos', dose:'5 asaltos de 3 min con voz: puños y defensa', min:20, shadow:{rounds:5,work:180,rest:60,focus:'mix'},
+  how:['Como un combate de verdad: cinco asaltos con la voz cantando combinaciones de puños y defensas.','Ritmo constante: el último asalto, igual de limpio que el primero.','Entre asaltos, respira por la nariz y visualiza el siguiente.'],
+  cues:['Las manos siempre vuelven a la cara','Cabeza en movimiento','Cardio sin castigar la rodilla']},
+ {id:'mh', cat:'reflejos', n:'Atrapa la pelota que cae', dose:'3 asaltos de 1 min', min:4, t:{r:3,w:60,s:30},
+  how:['Sujeta una pelota de tenis a la altura del hombro, suéltala y atrápala antes de que toque el suelo, con la palma hacia abajo.','Alterna manos. Luego suéltala desde más abajo: menos tiempo para reaccionar.','Si tienes con quién, que la suelte él sin avisar delante de tu mano.'],
+  cues:['Mano relajada hasta el último momento','Mira la pelota, no la mano']},
+ {id:'mdp', cat:'lucha', n:'Doble pierna sin rodilla: manos y cabeza', dose:'3 series de 8, de pie', min:6,
+  how:['De pie, con las rodillas apenas flexionadas: nada de bajar a fondo ni de apoyar la rodilla.','Repite el gesto de arriba: cabeza a un lado, manos detrás de las rodillas del rival imaginario y codos pegados.','Abraza una mochila o una almohada sobre una silla: junta, aprieta y gira el tronco hacia el lado de tu cabeza.','Lento y perfecto. Cuando la rodilla esté bien, solo tendrás que añadir las piernas.'],
+  cues:['Cabeza fuera','Manos detrás de las rodillas','Espalda recta']},
+ {id:'vd', cat:'tecnica', n:'Visualización de derribos', dose:'5 minutos con los ojos cerrados', min:5, t:{r:1,w:300,s:0},
+  how:['Siéntate, cierra los ojos y haz 20 entradas de doble pierna perfectas en tu cabeza, en primera persona y a velocidad real.','Cambio de nivel, paso, rodilla, cabeza fuera, manos detrás, giro de esquina. Siente cada detalle.','Termina con sprawls: él entra y tú defiendes. Ensayar con la mente ayuda a no perder la técnica mientras la rodilla se recupera.'],
+  cues:['A velocidad real','Con todos los sentidos']},
+ {id:'est', cat:'tecnica', n:'Estudio de técnica', dose:'15 minutos de vídeo con un objetivo', min:15,
+  how:['Pon un combate o un vídeo técnico de kickboxing o MMA con una sola pregunta: ¿cómo prepara sus entradas? ¿Qué hace después del jab? ¿Cómo defiende la patada baja?','Páusalo y repite el gesto a cámara lenta con las manos.','Apunta una idea y pruébala en tu próxima sombra.'],
+  cues:['Una pregunta por vídeo','Mira pies y cabeza, no solo los golpes']},
+ {id:'mvs', cat:'movilidad', n:'Movilidad sin cargar la rodilla', dose:'8 minutos de pie', min:8, t:{r:4,w:105,s:15},
+  how:['Círculos de hombros y brazos, adelante y atrás.','Gato y camello de pie: manos en los muslos, arquea y redondea la espalda.','Rotaciones de tronco, despacio.','Cuello y muñecas suaves. Nada que moleste en la rodilla.'],
+  cues:['Respira largo','Movimiento, no fuerza']},
+ {id:'rh', cat:'movilidad', n:'Rehabilitación de rodilla', dose:'Lo que te mande el fisio o el médico', min:15, hide:true,
+  how:['Haz los ejercicios que te haya pautado tu fisio o tu médico. Esta app no los sustituye.','Si hoy no te toca, márcalo igual: descansar también forma parte del plan.'],
+  cues:['Constancia antes que intensidad','Si hay dolor agudo, para y consulta']},
  {id:'tl', cat:'sombra', n:'Asaltos libres', dose:'Temporizador con campana, sin voz', min:9, t:{r:3,w:180,s:60}, hide:true, how:[], cues:[]},
  {id:'cn', cat:'lucha', n:'Cambio de nivel', dose:'3 series de 10', min:4,
   how:['Desde tu guardia, flexiona las rodillas y baja la cadera de golpe, sin inclinar la espalda.','Cabeza arriba, mirando al pecho del rival imaginario. Codos pegados, manos delante.','Sube a la guardia al instante. Es un gesto corto y explosivo.'],
@@ -485,7 +522,7 @@ const DR = [
  {id:'bs', cat:'fuerza', n:'Burpee con sprawl', dose:'4 rondas de 40 s', min:4, t:{r:4,w:40,s:20},
   how:['Sprawl con la cadera al suelo, arriba de un salto y 1-2.','Repite sin parar hasta la campana.'], cues:['Cadera abajo de verdad','Termina siempre en guardia']},
  {id:'fe', cat:'fuerza', n:'Flexiones explosivas', dose:'4 series de 8', min:4,
-  how:['Baja controlado y empuja tan fuerte que las manos se despeguen del suelo.','Si aún no salen, flexiones rápidas con las rodillas apoyadas.'], cues:['Cuerpo en bloque','Aterriza suave']},
+  how:['Baja controlado y empuja tan fuerte que las manos se despeguen del suelo.','Si aún no salen, hazlas rápidas e inclinado contra una mesa o un banco.'], cues:['Cuerpo en bloque','Aterriza suave']},
  {id:'co', cat:'fuerza', n:'Core de luchador', dose:'3 vueltas: plancha 45 s, 20 giros, 12 elevaciones', min:7,
   how:['Plancha de antebrazos 45 segundos.','20 giros rusos (10 por lado) con los pies elevados.','12 elevaciones de piernas tumbado, sin despegar la zona lumbar.'], cues:['Un abdomen fuerte aguanta golpes','Lumbar pegada al suelo']},
  {id:'cu', cat:'fuerza', n:'Cuello isométrico', dose:'15 s en cada dirección, 3 veces', min:4,
@@ -496,7 +533,10 @@ const DR = [
   how:['Cierra los ojos y vete en tu primera clase: calientas, haces sombra perfecta, el sparring es tranquilo.','Ve cómo esquivas, cómo entra la doble pierna, cómo te levantas.','Acaba dando gracias a Dios por tu cuerpo.'], cues:['Con detalle: sonidos y sensaciones','Tú, tranquilo y rápido']}
 ];
 const D = Object.fromEntries(DR.map(d => [d.id, d]));
-const SOMBRA = new Set(['sl','sv','sm','ed','tl']);
+const SOMBRA = new Set(['sl','sv','sm','ed','tl','sa']);
+// Ejercicios que cargan la rodilla: fuera del plan mientras el modo rodilla esté activo
+const KNEE = new Set(['sm','cn','rd','pc','dp','ge','sp','lt','pa','cb','bs','mv']);
+const KNEE_BAD = new Set(['baja','media','alta','frontal','rodilla','doble','simple','sprawl','arriba','nivel','chequea','cambio','pivota']);
 const PLAN = [
  {n:'Descanso activo', d:['mv','sl','vi']},
  {n:'Técnica y derribos', d:['sl','cn','rd','dp','sp']},
@@ -514,8 +554,8 @@ const BL = {
   {n:'Isométrico atrás', w:20, how:'Manos entrelazadas en la nuca: empuja la cabeza hacia atrás sin moverla.'},
   {n:'Isométrico lateral izquierdo', w:20, how:'Mano izquierda en la sien: empuja la cabeza contra la mano sin moverla.'},
   {n:'Isométrico lateral derecho', w:20, how:'Mano derecha en la sien: empuja la cabeza contra la mano sin moverla.'},
-  {n:'Flexión de cuello boca arriba', w:40, how:'Tumbado boca arriba, lleva la barbilla al pecho levantando la cabeza y baja despacio. Los hombros no se despegan.'},
-  {n:'Extensión de cuello boca abajo', w:40, how:'Tumbado boca abajo, levanta la cabeza mirando al suelo, sin echarla atrás del todo, y baja despacio.'},
+  {n:'Flexión de cuello boca arriba', w:40, how:'Tumbado boca arriba (en el suelo o en la cama), lleva la barbilla al pecho levantando la cabeza y baja despacio. Los hombros no se despegan.'},
+  {n:'Extensión de cuello boca abajo', w:40, how:'Tumbado boca abajo (en el suelo o en la cama), levanta la cabeza mirando al suelo, sin echarla atrás del todo, y baja despacio.'},
   {n:'Lateral tumbado · izquierda', w:30, how:'Tumbado sobre el costado derecho, levanta la cabeza llevando la oreja izquierda hacia el hombro, y baja despacio.'},
   {n:'Lateral tumbado · derecha', w:30, how:'Tumbado sobre el costado izquierdo, levanta la cabeza llevando la oreja derecha hacia el hombro, y baja despacio.'},
   {n:'Encogimientos de hombros', w:45, how:'De pie con una mochila cargada o dos garrafas: sube los hombros hacia las orejas, aguanta un segundo y baja.'},
@@ -523,15 +563,15 @@ const BL = {
  ]},
  nudillos:{id:'bn', n:'Nudillos', sub:'Un puño duro y bien alineado golpea fuerte sin romperse.', eq:'Esterilla o toalla doblada, un cojín firme o el saco y una goma elástica.', steps:[
   {n:'Puño perfecto', w:30, how:'Cierra los dedos desde las puntas hacia la palma, aprieta y pon el pulgar por fuera, sobre índice y corazón. Abre y repite despacio.'},
-  {n:'Plancha sobre puños', w:30, how:'Sobre la esterilla o la toalla, apóyate en los nudillos de índice y corazón. Muñecas rectas, en línea con el antebrazo.'},
-  {n:'Flexiones sobre puños', w:40, how:'De 8 a 12 flexiones lentas sobre los dos primeros nudillos. Con las rodillas apoyadas si hace falta. Sin dolor.'},
+  {n:'Plancha sobre puños', w:30, how:'Sobre la esterilla o la toalla, apóyate en los nudillos de índice y corazón. Muñecas rectas, en línea con el antebrazo. Si no puedes bajar al suelo por la rodilla, hazla contra una mesa.'},
+  {n:'Flexiones sobre puños', w:40, how:'De 8 a 12 flexiones lentas sobre los dos primeros nudillos. Si te cuesta o la rodilla no te deja bajar, inclinado contra una mesa. Sin dolor.'},
   {n:'Golpes de alineación', w:60, how:'Golpes lentos al 50 % contra un cojín firme o el saco: comprueba que impactan índice y corazón con la muñeca recta. Alterna manos.'},
   {n:'Plancha sobre puños', w:30, how:'Otra vez: nudillos de índice y corazón, cuerpo en bloque, respira.'},
   {n:'Apertura de dedos con goma', w:40, how:'Una goma elástica alrededor de los dedos: ábrelos contra la goma y cierra despacio. Equilibra la fuerza de cerrar el puño.'},
   {n:'Movilidad y masaje', w:40, how:'Abre y cierra las manos, estira los dedos hacia atrás con suavidad y masajea los nudillos en círculos.'}
  ]},
  munecas:{id:'bm', n:'Muñecas', sub:'Una muñeca firme no se dobla en el impacto ni al apoyarte en el suelo.', eq:'Una botella llena o una mancuerna ligera, un martillo, una toalla, un palo con una cuerda y una pelota de tenis.', steps:[
-  {n:'Balanceos a cuatro patas', w:45, how:'A cuatro patas, palmas en el suelo y dedos hacia delante: balancéate adelante y atrás. A mitad de tiempo, gira los dedos hacia las rodillas.'},
+  {n:'Balanceos sobre la mesa', w:45, how:'De pie, palmas apoyadas en una mesa y dedos hacia delante: lleva el peso adelante y atrás. A mitad de tiempo, gira los dedos hacia ti.'},
   {n:'Curl de muñeca', w:45, how:'Antebrazo apoyado en el muslo, palma arriba, con la botella o la mancuerna: sube y baja solo con la muñeca. 15 por mano.'},
   {n:'Curl inverso', w:45, how:'Igual, con la palma hacia abajo y menos peso: esta es la parte débil.'},
   {n:'Giros con martillo', w:45, how:'Agarra un martillo o una botella por un extremo y gira despacio de palma arriba a palma abajo. Codo pegado al cuerpo.'},
@@ -546,6 +586,23 @@ const BPLAN = [null,'munecas','cuello','nudillos','munecas','cuello','nudillos']
 const PUNO = ['Cierra los dedos desde las puntas, enrollándolos hacia la palma, hasta que no quede hueco.','Pulgar por fuera, apretando sobre índice y corazón. Nunca dentro del puño.','Golpea con los nudillos de índice y corazón, en línea con el antebrazo: muñeca recta.','Mano suelta en el viaje y aprieta justo en el impacto: llega más rápido y pega más fuerte.'];
 const PROG = [['Semanas 1 y 2','Esterilla gruesa o toalla doblada'],['Semanas 3 y 4','Esterilla fina o alfombra'],['Desde la 5','Suelo firme, siempre sin dolor']];
 const SEG = ['Molestia muscular, sí; dolor en la articulación o el hueso, no. Si duele, para.','Nunca golpees paredes ni superficies duras: el hueso se adapta en semanas, no en días.','Nada de puentes de cuello de luchador sin un entrenador delante.','En el gimnasio, vendas y guantes siempre: el blindaje no los sustituye.','La app alarga los tiempos cada 8 sesiones de cada zona: progresa sin prisa.'];
+const PLAN_K = [
+ {n:'Descanso activo', d:['mvs','vd','est']},
+ {n:'Técnica de manos', d:['sl','sv','rb','fe']},
+ {n:'Reflejos', d:['rs','rf','mh','ed','pt']},
+ {n:'Combos y velocidad', d:['sv','rb','co','vd']},
+ {n:'Lucha sin rodilla', d:['mdp','vd','sl','co']},
+ {n:'Velocidad y reflejos', d:['rs','mh','rb','sv','rf']},
+ {n:'Asalto de manos', d:['sa','pt','fe']}
+];
+const planOf = dow => (db.knee ? PLAN_K : PLAN)[dow];
+const PHASES = [['Cimientos','Técnica lenta y perfecta, y la base de cuello, nudillos y muñecas. Sombra en nivel básico.','b'],['Volumen','Más volumen: sombra en nivel medio, ráfagas y reflejos a diario.','m'],['Afilado','Velocidad y precisión: nivel avanzado, asaltos largos y tus mejores marcas.','p']];
+function phase() {
+ if (!db.back) return null;
+ const days = Math.round((parse(db.back) - parse(TODAY)) / DAYMS), wk = Math.ceil(days / 7);
+ const k = days <= 0 ? 4 : wk <= 4 ? 3 : wk <= 8 ? 2 : 1;
+ return {k, days, wk, n: k === 4 ? 'De vuelta' : PHASES[k - 1][0], d: k === 4 ? 'Ya estás de vuelta: entrena con cabeza y ve a más poco a poco.' : PHASES[k - 1][1], lvl: k === 4 ? 'p' : PHASES[k - 1][2]};
+}
 const TK = {'1':['1','uno'],'2':['2','dos'],'3':['3','tres'],'4':['4','cuatro'],'5':['5','cinco'],'6':['6','seis'],
  '1c':['1 al cuerpo','uno al cuerpo'],'3c':['3 al cuerpo','tres al cuerpo'],
  baja:['Baja','baja'],media:['Media','media'],alta:['Alta','alta'],frontal:['Frontal','frontal'],rodilla:['Rodilla','rodilla'],codo:['Codo','codo'],
@@ -676,7 +733,7 @@ const PRAY = {
 /* ---------- Datos ---------- */
 const KEY = 'guerrero.v1';
 const blank = () => ({v:1, t:0, days:{}, pure:{start:null, best:0, falls:[], wins:[]}, habits:HDEF.slice(), custom:[], reasons:[], rx:[],
- shadow:{mode:'kick', lvl:'m', rounds:3, work:180, rest:60, focus:'mix', voice:true}, back:null});
+ shadow:{mode:'kick', lvl:'m', rounds:3, work:180, rest:60, focus:'mix', voice:true}, back:null, knee:true});
 function fix(o) {
  const b = blank(); if (!o || typeof o !== 'object') return b;
  const r = Object.assign(b, o);
@@ -762,8 +819,9 @@ const pureOk = d => db.pure.start != null && !fallOn(d);
 function itemsFor(d) {
  const dow = parse(d).getDay(), r = day(d), out = [];
  const sm = sombraMin(r);
- out.push({g:'c', id:'min', n:'Mínimo diario: 3 min de sombra', meta: (Math.floor(sm * 10) / 10) + ' de 3 min hechos', done: sm >= 3, auto:1, i:'i-glove'});
- PLAN[dow].d.forEach(id => out.push({g:'c', id, n:D[id].n, meta:D[id].dose, done:!!r.c[id], drill:1, i:CAT[D[id].cat][1]}));
+ out.push({g:'c', id:'min', n:'Mínimo diario: 3 min de sombra', meta: (s => Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'))(Math.floor(sm * 60)) + ' de 3:00 hechos', done: sm >= 3, auto:1, i:'i-glove'});
+ planOf(dow).d.forEach(id => out.push({g:'c', id, n:D[id].n, meta:D[id].dose, done:!!r.c[id], drill:1, i:CAT[D[id].cat][1]}));
+ if (db.knee) out.push({g:'c', id:'rh', n:D.rh.n, meta:D.rh.dose, done:!!r.c.rh, drill:1, i:'i-shield'});
  const bp = BPLAN[dow];
  if (bp) out.push({g:'b', id:BL[bp].id, n:'Blindaje de ' + BL[bp].n.toLowerCase(), meta:'Nivel ' + blLvl(bp).l + ' · unos ' + blMin(bp) + ' min guiados', done:!!r.c[BL[bp].id], bl:bp, i:'i-fist'});
  FAITH.forEach(f => out.push({g:'f', id:f.id, n: f.id === 'pr' ? 'Proverbios ' + chap(d) : f.n, meta: f.id === 'pr' ? 'El capítulo del día' : '', done:!!r.f[f.id], i:f.i}));
@@ -917,7 +975,7 @@ function itemRow(it) {
 function backBtn() {
  if (!db.back) return `<button class="back" data-a="back">${ico('i-cal')}<span>¿Cuándo vuelves al gimnasio? Pon la fecha</span></button>`;
  const n = Math.round((parse(db.back) - parse(TODAY)) / DAYMS);
- const txt = n > 0 ? `Vuelta al gimnasio en` : n === 0 ? 'Hoy vuelves al gimnasio' : 'Ya has vuelto: a por todas';
+ const ph = phase(), txt = n > 0 ? `Vuelta al gimnasio · fase ${ph.k}: ${ph.n.toLowerCase()}` : n === 0 ? 'Hoy vuelves al gimnasio' : 'Ya has vuelto: a por todas';
  return `<button class="back" data-a="back">${ico('i-cal')}<span>${txt}</span>${n > 0 ? `<b>${n} ${plural(n, 'día', 'días')}</b>` : ''}</button>`;
 }
 function renderHoy() {
@@ -932,7 +990,7 @@ function renderHoy() {
    <div class="st"><b>${Math.round(sombraMin(r))}</b><span>min de sombra hoy</span></div>
   </div></div>${backBtn()}</div></header>
   <div class="in"><h2 class="sh">Lo de hoy <small>${done} de ${it.length}</small></h2>
-  ${grp('c', 'Combate · ' + PLAN[dow].n, 'i-glove')}${grp('b', 'Blindaje', 'i-fist')}${grp('f', 'Fe', 'i-cross')}${grp('h', 'Disciplina', 'i-shield')}
+  ${grp('c', 'Combate · ' + planOf(dow).n, 'i-glove')}${grp('b', 'Blindaje', 'i-fist')}${grp('f', 'Fe', 'i-cross')}${grp('h', 'Disciplina', 'i-shield')}
   <div class="verse"><svg class="bg" viewBox="0 0 40 60" aria-hidden="true"><path d="M20 2v56M6 18h28"/></svg><p>${esc(v[0])}</p><cite>${esc(v[1])}</cite></div>
   <p class="note">Versículos de la Reina-Valera 1960. Un día cuenta como ganado si cumples al menos el 70 %.</p></div>`;
 }
@@ -964,20 +1022,41 @@ function renderBl() {
   <h2 class="sh">Seguridad</h2><div class="steps">${SEG.map(t => `<div>${ico('i-shield')}<span>${esc(t)}</span></div>`).join('')}</div>
  </div>`;
 }
-function nextDrill() { const dow = parse(TODAY).getDay(), r = day(TODAY); return PLAN[dow].d.find(id => !r.c[id]); }
+function goals() {
+ const sim = db.rx.filter(x => x.k === 'simple' && x.avg), fin = db.rx.filter(x => x.k === 'finta');
+ const out = [];
+ if (sim.length) { const base = sim[0].avg, tgt = Math.round(base * .85), cur = Math.min(...sim.map(x => x.avg)); out.push({n:'Reflejos', g:`Bajar tu media de reacción de ${base} a ${tgt} ms`, v:cur + ' ms', p: base > tgt ? (base - cur) / (base - tgt) : 1}); }
+ else out.push({n:'Reflejos', g:'Bajar tu media de reacción un 15 %. Haz el primer test para fijar tu punto de partida', v:'—', p:0});
+ const acc = fin.length ? fin[fin.length - 1].acc : null;
+ out.push({n:'Esquiva y finta', g:'90 % de acierto: decidir rápido sin picar', v: acc != null ? acc + ' %' : '—', p: acc != null ? acc / 90 : 0});
+ ['cuello','nudillos','munecas'].forEach(k => { const L = blLvl(k); out.push({n:BL[k].n, g:'Nivel 3 de blindaje: 16 sesiones', v:Math.min(L.n, 16) + ' de 16', p:L.n / 16}); });
+ const ro = Object.values(db.days).reduce((a, x) => a + (x.ro || 0), 0);
+ out.push({n:'Técnica', g:'200 asaltos de sombra antes de volver', v:Math.min(ro, 200) + ' de 200', p:ro / 200});
+ return out.map(x => Object.assign(x, {p: Math.max(0, Math.min(1, x.p))}));
+}
+function nextDrill() { const dow = parse(TODAY).getDay(), r = day(TODAY); return planOf(dow).d.find(id => !r.c[id]); }
 function renderCom() {
- const dow = parse(TODAY).getDay(), r = day(TODAY), pl = PLAN[dow];
+ const dow = parse(TODAY).getDay(), r = day(TODAY), pl = planOf(dow), ph = phase();
  const mins = pl.d.reduce((s, id) => s + D[id].min, 0), nd = nextDrill();
  const sel = weekSel == null ? dow : weekSel, c = db.shadow;
  const chip = (k, v, t) => `<button class="chip${c[k] === v ? ' on' : ''}" data-a="cfg" data-k="${k}" data-v="${v}">${t}</button>`;
  const lib = DR.filter(d => !d.hide && (libCat === 'all' || d.cat === libCat));
  $('v-com').innerHTML = `<header class="hero hc"><div class="in">${brand()}
   <div class="poster"><div><span class="pk">${DOW[dow]} · plan de hoy</span><h1>${esc(pl.n)}</h1>
-   <span class="pm">${pl.d.length} ejercicios · unos ${mins} min</span>
+   <span class="pm">${pl.d.length} ejercicios · unos ${mins} min${db.knee ? ' · sin cargar la rodilla' : ''}</span>
    <div class="segs">${pl.d.map(id => `<i class="${r.c[id] ? 'on' : ''}"></i>`).join('')}</div>
    ${nd ? `<button class="btn red" data-a="drill" data-id="${nd}">${ico('i-play')}${pl.d.some(id => r.c[id]) ? 'Seguir' : 'Empezar'}</button>` : `<button class="btn ghost" data-a="quick">${ico('i-check')}Sesión hecha · un asalto más</button>`}
   </div><div>${GLOVE}</div></div>${backBtn()}</div></header>
  <div class="in">
+  <h2 class="sh">Tu vuelta${ph && ph.k < 4 ? ` <small>${ph.wk} ${plural(ph.wk, 'semana', 'semanas')}</small>` : ''}</h2>
+  <div class="panel">${ph ? `<div class="phs">${PHASES.map((x, k) => `<div class="${ph.k === k + 1 ? 'on' : ph.k > k + 1 ? 'pa' : ''}"><b>Fase ${k + 1}</b><span>${x[0]}</span></div>`).join('')}</div><p style="margin:12px 0 0">${esc(ph.d)}</p>`
+   : `<p style="margin:0 0 12px">Pon la fecha de tu vuelta y el entrenamiento se reparte en tres fases: cimientos, construcción y afilado.</p><button class="btn red wide" data-a="back">${ico('i-cal')}Poner la fecha</button>`}</div>
+  <h2 class="sh">Objetivos para marzo</h2>
+  <div class="panel">${goals().map(g => `<div class="goal"><div class="gt"><b>${esc(g.n)}</b><em>${esc(g.v)}</em></div><div class="gs">${esc(g.g)}</div><div class="lvl"><i style="width:${Math.round(g.p * 100)}%"></i></div></div>`).join('')}</div>
+  <h2 class="sh">Modo rodilla</h2>
+  <div class="panel"><div class="blh"><h3 style="font:400 22px var(--fd);text-transform:uppercase;margin-right:auto">${db.knee ? 'Protegiendo la rodilla' : 'Plan completo'}</h3><span class="tag${db.knee ? '' : ' ok'}">${db.knee ? 'Activado' : 'Desactivado'}</span></div>
+   <p style="margin:8px 0 12px;color:#d9d2c6">${db.knee ? 'El plan quita patadas, derribos con rodilla al suelo, sprawl, saltos y pivotes. Trabajas manos, reflejos, cuello, nudillos, muñecas y la técnica de lucha con la cabeza, y cada día sale tu rehabilitación. Haz siempre lo que te diga tu fisio o tu médico.' : 'Plan completo con patadas, derribos y saltos. Vuelve a activarlo si la rodilla protesta.'}</p>
+   <button class="btn ${db.knee ? 'ghost' : 'red'} wide" data-a="knee">${db.knee ? 'Ya tengo el alta del médico' : 'Activar el modo rodilla'}</button></div>
   <h2 class="sh">Sesión de hoy <small>${pl.d.filter(id => r.c[id]).length} de ${pl.d.length}</small></h2>
   <div class="list">${itemsFor(TODAY).filter(i => i.g === 'c').map(itemRow).join('')}</div>
   <h2 class="sh">Herramientas</h2>
@@ -990,21 +1069,22 @@ function renderCom() {
   <h2 class="sh">Ajustes de sombra</h2>
   <div class="cfg">
    <div><label>Estilo</label><div class="chips">${chip('mode','kick','Kickboxing')}${chip('mode','mma','MMA')}</div></div>
-   <div><label>Nivel</label><div class="chips">${chip('lvl','b','Básico')}${chip('lvl','m','Medio')}${chip('lvl','p','Avanzado')}</div></div>
+   <div><label>Nivel${ph ? ' · para tu fase: ' + {b:'básico', m:'medio', p:'avanzado'}[ph.lvl] : ''}</label><div class="chips">${chip('lvl','b','Básico')}${chip('lvl','m','Medio')}${chip('lvl','p','Avanzado')}</div></div>
    <div><label>Qué canta</label><div class="chips">${chip('focus','atk','Ataque')}${chip('focus','mix','Mixto')}${chip('focus','def','Defensa')}</div></div>
    <div><label>Asaltos</label><div class="chips">${[1,2,3,4,5,6].map(n => chip('rounds', n, n)).join('')}</div></div>
    <div><label>Duración del asalto</label><div class="chips">${[[60,'1 min'],[120,'2 min'],[180,'3 min'],[300,'5 min']].map(([v, t]) => chip('work', v, t)).join('')}</div></div>
    <div><label>Descanso</label><div class="chips">${[[30,'30 s'],[45,'45 s'],[60,'1 min']].map(([v, t]) => chip('rest', v, t)).join('')}</div></div>
    <div><label>Voz</label><div class="chips">${chip('voice', true, 'Con voz')}${chip('voice', false, 'Solo texto')}</div></div>
+   ${db.knee ? `<p class="note" style="margin:0">Modo rodilla: la voz solo canta puños y defensas de tronco, sin patadas, rodillas ni derribos.</p>` : ''}
    <button class="btn red wide" data-a="shadowGo">${ico('i-play')}Empezar sombra</button>
   </div>
   <h2 class="sh">La semana</h2>
-  <div class="week">${PLAN.map((p, k) => [k, p]).slice(1).concat([[0, PLAN[0]]]).map(([k]) => `<button class="wd${k === sel ? ' on' : ''}${k === dow ? ' td' : ''}" data-a="wk" data-k="${k}">${DOW1[k]}<small>${PLAN[k].d.reduce((s, id) => s + D[id].min, 0)}′</small></button>`).join('')}</div>
-  <div class="grp">${ico('i-cal')}${DOW[sel]} · ${esc(PLAN[sel].n)}</div>
-  <div class="list">${PLAN[sel].d.map(id => itemRow({g:'c', id, n:D[id].n, meta:D[id].dose, done: sel === dow && !!r.c[id], drill:1, i:CAT[D[id].cat][1]})).join('')}</div>
+  <div class="week">${[1,2,3,4,5,6,0].map(k => `<button class="wd${k === sel ? ' on' : ''}${k === dow ? ' td' : ''}" data-a="wk" data-k="${k}">${DOW1[k]}<small>${planOf(k).d.reduce((s, id) => s + D[id].min, 0)}′</small></button>`).join('')}</div>
+  <div class="grp">${ico('i-cal')}${DOW[sel]} · ${esc(planOf(sel).n)}</div>
+  <div class="list">${planOf(sel).d.map(id => itemRow({g:'c', id, n:D[id].n, meta:D[id].dose, done: sel === dow && !!r.c[id], drill:1, i:CAT[D[id].cat][1]})).join('')}</div>
   <h2 class="sh">Biblioteca <small>${lib.length} ejercicios</small></h2>
   <div class="chips"><button class="chip${libCat === 'all' ? ' on' : ''}" data-a="cat" data-k="all">Todo</button>${Object.entries(CAT).map(([k, v]) => `<button class="chip${libCat === k ? ' on' : ''}" data-a="cat" data-k="${k}">${v[0]}</button>`).join('')}</div>
-  <div class="list" style="margin-top:10px">${lib.map(d => itemRow({g:'c', id:d.id, n:d.n, meta:CAT[d.cat][0] + ' · ' + d.dose, done:!!r.c[d.id], drill:1, i:CAT[d.cat][1]})).join('')}</div>
+  <div class="list" style="margin-top:10px">${lib.map(d => itemRow({g:'c', id:d.id, n:d.n, meta:(db.knee && KNEE.has(d.id) ? 'Tras el alta de la rodilla · ' : CAT[d.cat][0] + ' · ') + d.dose, done:!!r.c[d.id], drill:1, i:CAT[d.cat][1]})).join('')}</div>
   <h2 class="sh">Números de combo</h2>
   <div class="legend">${LEG.map(([n, t]) => `<div class="lg"><b>${n}</b><span>${t}</span></div>`).join('')}</div>
   <div class="words">${WORDS.map(([a, b]) => `<div><b>${a}</b><span>${b}</span></div>`).join('')}</div>
@@ -1124,7 +1204,8 @@ function drillSheet(id) {
  if (d.rx) main = `<button class="btn red wide" data-a="rx" data-k="${d.rx}">${ico('i-bolt')}Hacer el test</button>`;
  else if (d.shadow) main = `<button class="btn red wide" data-a="drillGo" data-id="${id}">${ico('i-play')}Empezar con voz</button>`;
  else if (d.t) main = `<button class="btn red wide" data-a="drillGo" data-id="${id}">${ico('i-play')}Empezar temporizador · ${d.t.r} × ${mmss(d.t.w)}</button>`;
- sheet(`<span class="sh-k">${CAT[d.cat][0]}</span><h3>${esc(d.n)}</h3><div class="sh-d">${esc(d.dose)} · unos ${d.min} min</div>
+ const kw = !db.knee ? '' : KNEE.has(id) ? 'Modo rodilla: este ejercicio carga la rodilla. Déjalo para cuando tengas el alta del médico.' : SOMBRA.has(id) ? 'Modo rodilla: pasos cortos, sin pivotar fuerte ni patear. Si molesta, haz la sombra con los pies quietos.' : '';
+ sheet(`<span class="sh-k">${CAT[d.cat][0]}</span><h3>${esc(d.n)}</h3><div class="sh-d">${esc(d.dose)} · unos ${d.min} min</div>${kw ? `<div class="warn">${ico('i-shield')}<span>${kw}</span></div>` : ''}
   <ol class="how">${d.how.map(s => `<li><span>${esc(s)}</span></li>`).join('')}</ol>
   ${d.cues.length ? `<ul class="cues">${d.cues.map(s => `<li>${esc(s)}</li>`).join('')}</ul>` : ''}
   <div class="acts">${main}<button class="btn ${done ? 'ghost' : main ? 'ghost' : 'red'} wide" data-a="tog" data-g="c" data-id="${id}" data-close="1">${ico('i-check')}${done ? 'Hecho · desmarcar' : 'Marcar como hecho'}</button></div>`);
@@ -1153,6 +1234,8 @@ function pool(c) {
  const take = k => L.flatMap(l => CB[k][l]);
  let atk = take('atk'); if (c.mode === 'mma') atk = atk.concat(take('mma'), take('mma'));
  let def = take('def'); if (c.mode === 'mma') def = def.concat(['sprawl','sprawl-arriba']);
+ if (db.knee) { const ok = x => x.split('-').every(t => !KNEE_BAD.has(t)); atk = atk.filter(ok); def = def.filter(ok); }
+ if (!atk.length) atk = ['1-2']; if (!def.length) def = ['bloquea'];
  if (c.focus === 'atk') return atk;
  if (c.focus === 'def') return def;
  return atk.concat(atk, def);
@@ -1379,8 +1462,10 @@ function praySheet(k) {
   ${last ? `<button class="btn red" data-a="pdone">${ico('i-check')}Amén</button>` : `<button class="btn red" data-a="pp" data-k="1">Siguiente${ico('i-next')}</button>`}</div>`);
 }
 function backSheet() {
- sheet(`<span class="sh-k">Objetivo</span><h3>Vuelta al gimnasio</h3><p class="muted">Pon el día que vuelves a kickboxing o MMA y verás la cuenta atrás.</p>
-  <span class="lbl">Fecha</span><input id="bDate" type="date" value="${db.back || ''}" min="${TODAY}">
+ const now = new Date(), y = now.getMonth() >= 2 ? now.getFullYear() + 1 : now.getFullYear();
+ sheet(`<span class="sh-k">Objetivo</span><h3>Vuelta al gimnasio</h3><p class="muted">Pon el día que vuelves a kickboxing o MMA: verás la cuenta atrás y el plan se repartirá en fases.</p>
+  <span class="lbl">Atajos</span><div class="chips">${[['01','1 de marzo'],['15','15 de marzo'],['31','31 de marzo']].map(([d, t]) => `<button class="chip${db.back === y + '-03-' + d ? ' on' : ''}" data-a="backQuick" data-v="${y}-03-${d}">${t}</button>`).join('')}</div>
+  <span class="lbl">Otra fecha</span><input id="bDate" type="date" value="${db.back || ''}" min="${TODAY}">
   <div class="acts"><button class="btn red wide" data-a="backSave">Guardar</button>${db.back ? `<button class="btn ghost wide" data-a="backClear">Quitar la fecha</button>` : ''}</div>`);
 }
 function backupSheet() {
@@ -1456,6 +1541,8 @@ const ACT = {
  pp: b => { PS.i = Math.max(0, Math.min(PRAY[PS.k].s.length - 1, PS.i + +b.dataset.k)); praySheet(PS.k); },
  pdone: () => { const id = PS.k === 'm' ? 'om' : 'on', r = day(TODAY, true); if (!r.f[id]) toggle('f', id); closeSheet(); render(); toast('Amén. Oración marcada.'); },
  back: backSheet,
+ backQuick: b => { db.back = b.dataset.v; save(); closeSheet(); render(); toast('Fecha guardada. A por marzo.'); },
+ knee: () => { db.knee = !db.knee; save(); render(); toast(db.knee ? 'Modo rodilla activado' : 'Plan completo activado. Ve a más poco a poco.'); },
  backSave: () => { const v = $('bDate').value; if (/^\d{4}-\d{2}-\d{2}$/.test(v)) { db.back = v; save(); } closeSheet(); render(); },
  backClear: () => { db.back = null; save(); closeSheet(); render(); },
  backup: backupSheet,
