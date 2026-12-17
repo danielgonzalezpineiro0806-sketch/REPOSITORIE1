@@ -19,7 +19,7 @@ Abre `index.html` en el navegador (móvil u ordenador). En el móvil, con «Aña
 - El botón ▶ arranca el **temporizador de enfoque** (15, 25, 50 o 90 minutos). Al terminar suma el bloque.
 - El botón ⋯ permite editar, subir o bajar, saltar un día, dejar de hacerlo (conserva el historial) o borrarlo.
 - **Propósito de la semana:** una sola cosa para toda la semana. El domingo se revisa si se cumplió.
-- **Planes de lectura:** Proverbios en un mes y los cuatro Evangelios, con el capítulo que toca cada día.
+- **Planes de lectura:** el Nuevo Testamento entero (de Mateo a Apocalipsis) y los cuatro Evangelios, con el capítulo que toca: avanza uno cada día que lo marcas. Todos los versículos de la app son del Nuevo Testamento.
 
 ### El soldado
 
