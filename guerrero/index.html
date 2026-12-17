@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Guerrero</title>
-<meta name="claude:search" content="App diaria de entrenamiento y fe con estética de cartel de MMA: plan por fases hasta la vuelta, etapas de recuperación de la rodilla tras operarse el cruzado con test de salto y lista para el alta, objetivos, sombra guiada por voz con combinaciones, temporizador de asaltos con campana, tests de reflejos, ejercicios de derribo y rodilla al suelo para la doble pierna, y plan semanal. La pestaña Blindaje trae rutinas guiadas para fortalecer cuello, nudillos y muñecas con niveles. Otra pestaña lleva la vida cristiana: contador de días limpio con cinturones, botón de emergencia ante la tentación, Proverbios del día, oración guiada y hábitos de disciplina. Fondo negro, rojo sangre, malla de jaula octogonal y cruces.">
+<meta name="claude:search" content="App diaria de entrenamiento y fe con estética de cartel de MMA: plan por fases hasta la vuelta, etapas de recuperación de la rodilla tras operarse el cruzado con test de salto y lista para el alta, objetivos, sombra guiada por voz con combinaciones, temporizador de asaltos con campana, tests de reflejos, ejercicios de derribo y rodilla al suelo para la doble pierna, y plan semanal. La pestaña Blindaje trae rutinas guiadas para fortalecer cuello, nudillos y muñecas con niveles. Otra pestaña lleva la vida cristiana: contador de días limpio con cinturones, botón de emergencia ante la tentación, un capítulo del Nuevo Testamento al día, oración guiada y hábitos de disciplina. Fondo negro, rojo sangre, malla de jaula octogonal y cruces.">
 <meta name="theme-color" content="#0b0b0d">
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -719,7 +719,7 @@ const LEG = [['1','Jab'],['2','Directo'],['3','Gancho de delante'],['4','Gancho 
 const WORDS = [['Baja / media / alta','Patada a la pierna, al cuerpo o a la cabeza'],['Frontal','Patada frontal (teep) para frenar'],['Rodilla · codo','Codo solo en modo MMA'],['Doble / simple pierna','Derribo: cambio de nivel y entrada'],['Sprawl · levántate','Defensa del derribo y vuelta de pie'],['Esquiva izquierda / derecha','Mueve la cabeza fuera de la línea'],['Agacha · bloquea','Rodar bajo el gancho o cubrirte'],['Chequea','Levanta la espinilla ante la patada baja'],['Ángulo · pivota','Sal de la línea del rival'],['Finta','Amaga y golpea lo siguiente'],['Adelante / atrás / izquierda / derecha','Agilidad reactiva: explota hacia allí y frena']];
 
 /* ---------- Contenido: fe ---------- */
-const FAITH = [{id:'om', n:'Oración de la mañana', i:'i-sun'},{id:'pr', n:'Proverbios', i:'i-book'},{id:'on', n:'Oración de la noche y examen', i:'i-moon'}];
+const FAITH = [{id:'om', n:'Oración de la mañana', i:'i-sun'},{id:'pr', n:'Nuevo Testamento', i:'i-book'},{id:'on', n:'Oración de la noche y examen', i:'i-moon'}];
 const HAB = [
  {id:'madrugar', n:'Levantarme sin posponer la alarma', i:'i-sun'},
  {id:'frio', n:'Ducha fría', i:'i-drop'},
@@ -735,70 +735,72 @@ const HAB = [
  {id:'ayuno', n:'Ayuno', i:'i-cross'}
 ];
 const HDEF = ['madrugar','frio','cama','sueno','agua','redes'];
-const PROV = [
- 'El temor del Señor es el principio de la sabiduría. Si los que hacen el mal te quieren arrastrar, no vayas con ellos (1:7, 1:10).',
- 'Busca la sabiduría como un tesoro escondido: ella guarda tu camino y te libra de la mujer extraña (2:4, 2:16).',
- 'Fíate del Señor de todo corazón y no te apoyes en tu propia prudencia; él enderezará tus caminos (3:5-6).',
- 'Por encima de todo, guarda tu corazón, porque de él mana la vida. Que tus ojos miren lo recto (4:23-25).',
- 'La impureza sabe a miel y acaba amarga como el ajenjo. Alégrate con la mujer de tu juventud (5:3-4, 5:18).',
- 'Mira a la hormiga, perezoso: trabaja sin que nadie la mande. ¿Puede alguien llevar fuego en el pecho sin quemarse? (6:6, 6:27).',
- 'El joven sin juicio va tras la seducción como el buey al matadero. No te desvíes por sus caminos (7:22, 7:25).',
- 'La sabiduría vale más que las piedras preciosas; quien la halla, halla la vida (8:11, 8:35).',
- 'Corrige al sabio y te amará; enséñale y será más sabio. El temor del Señor es el principio de la sabiduría (9:8-10).',
- 'La mano perezosa empobrece; la mano diligente enriquece. Quien camina en integridad anda confiado (10:4, 10:9).',
- 'Con los humildes está la sabiduría. El generoso prosperará, y el que sacia a otros será saciado (11:2, 11:25).',
- 'El que ama la corrección ama la sabiduría. El que trabaja su tierra se saciará de pan (12:1, 12:11).',
- 'El que anda con sabios será sabio; el que se junta con necios saldrá mal. Guarda tu boca y guardarás tu vida (13:20, 13:3).',
- 'Hay camino que parece derecho y acaba en muerte. En todo trabajo hay fruto; las palabras solas empobrecen (14:12, 14:23).',
- 'La respuesta suave calma la ira. Los ojos del Señor están en todo lugar (15:1, 15:3).',
- 'Encomienda al Señor tus obras. Vale más dominar tu espíritu que conquistar una ciudad (16:3, 16:32).',
- 'El amigo ama en todo tiempo; el hermano nace para la dificultad. El corazón alegre es buena medicina (17:17, 17:22).',
- 'Torre fuerte es el nombre del Señor: a ella corre el justo y está a salvo. La vida y la muerte están en poder de la lengua (18:10, 18:21).',
- 'Escucha el consejo y acepta la corrección. Muchos planes hay en el corazón, pero el del Señor permanece (19:20-21).',
- 'El vino se burla de quien se deja llevar. No ames el sueño, para que no te empobrezcas (20:1, 20:13).',
- 'El caballo se prepara para el día de la batalla, pero la victoria es del Señor (21:31).',
- 'Vale más el buen nombre que muchas riquezas. El hombre diligente en su trabajo estará delante de reyes (22:1, 22:29).',
- 'Dame, hijo mío, tu corazón, y que tus ojos guarden mis caminos. No envidies a los pecadores (23:26, 23:17).',
- 'Siete veces cae el justo y vuelve a levantarse. Un poco de sueño, un poco de pereza… y llega la pobreza (24:16, 24:33-34).',
- 'Como ciudad derribada y sin muralla es el hombre que no domina su espíritu (25:28).',
- 'Como el perro vuelve a su vómito, así el necio repite su necedad. Rompe el ciclo (26:11).',
- 'El hierro se afila con hierro, y el hombre afila a su amigo. Fieles son las heridas del que ama (27:17, 27:6).',
- 'El justo está confiado como un león. Quien encubre sus pecados no prosperará; quien los confiesa y se aparta alcanzará misericordia (28:1, 28:13).',
- 'El miedo a los hombres pone trampas; el que confía en el Señor está a salvo. El necio suelta toda su ira (29:25, 29:11).',
- 'Toda palabra de Dios es pura; él es escudo de los que en él confían. No me des pobreza ni riqueza (30:5, 30:8).',
- 'Abre tu boca por los que no tienen voz. La belleza pasa; quien teme al Señor será alabado (31:8, 31:30).'
+const NT = [
+ ['Mateo', ['Genealogía y nacimiento de Jesús: «Dios con nosotros».','Los magos, la huida a Egipto y la vuelta a Nazaret.','Juan el Bautista y el bautismo de Jesús.','Jesús vence la tentación en el desierto y llama a sus primeros discípulos.','Sermón del Monte: bienaventuranzas, sal y luz, pureza del corazón.','Dar, orar y ayunar en secreto; el Padre nuestro; no os afanéis.','No juzguéis; pedid, buscad, llamad; la casa sobre la roca.','Sana a un leproso y al siervo del centurión, y calma la tempestad.','Perdona y sana a un paralítico, llama a Mateo y resucita a una niña.','Jesús envía a los doce: no temáis.','Juan pregunta desde la cárcel; «Venid a mí todos los que estáis cansados».','Señor del día de reposo; el árbol se conoce por su fruto.','Parábolas del reino: el sembrador, la cizaña y el tesoro escondido.','Muerte de Juan; multiplicación de los panes; Jesús anda sobre el mar.','Lo que contamina sale del corazón; la fe de la mujer cananea.','Pedro confiesa: «Tú eres el Cristo»; toma tu cruz y sígueme.','La transfiguración; la fe como un grano de mostaza.','Hacerse como niños; la oveja perdida; perdonar setenta veces siete.','El matrimonio; el joven rico; para Dios todo es posible.','Los obreros de la viña; el que quiera ser grande, que sirva.','Entrada en Jerusalén y purificación del templo.','La fiesta de bodas; amar a Dios y al prójimo.','Jesús denuncia la hipocresía de los fariseos.','Señales del fin: velad, porque no sabéis el día.','Las diez vírgenes, los talentos y el juicio de las naciones.','Última cena, Getsemaní y arresto: «Velad y orad».','Juicio, crucifixión y muerte de Jesús.','¡Ha resucitado! Id y haced discípulos.']],
+ ['Marcos', ['Bautismo de Jesús, primeros discípulos y primeras sanidades.','Sana a un paralítico, llama a Leví; Señor del día de reposo.','Elige a los doce; su familia son los que hacen la voluntad de Dios.','El sembrador, la semilla de mostaza y la calma de la tempestad.','Libera al gadareno, sana a una mujer y resucita a la hija de Jairo.','Rechazado en Nazaret; alimenta a cinco mil; anda sobre el mar.','Lo que contamina viene de dentro; sana a un sordomudo.','Alimenta a cuatro mil; Pedro confiesa al Cristo; toma tu cruz.','La transfiguración; «Creo; ayuda mi incredulidad».','El joven rico; el Hijo del Hombre vino a servir; Bartimeo ve.','Entrada en Jerusalén; la higuera; tened fe en Dios.','Los labradores malvados; el gran mandamiento; la ofrenda de la viuda.','Señales del fin: velad.','Unción en Betania, última cena, Getsemaní y negación de Pedro.','Jesús ante Pilato, crucifixión y sepultura.','La resurrección: id por todo el mundo.']],
+ ['Lucas', ['Anuncio del nacimiento de Juan y de Jesús; el canto de María.','Nacimiento de Jesús; los pastores; Jesús niño en el templo.','Predicación de Juan; bautismo y genealogía de Jesús.','Tentación en el desierto; rechazado en Nazaret; sanidades en Capernaúm.','La pesca milagrosa; sana a un leproso y a un paralítico; llama a Leví.','Elige a los doce; amad a vuestros enemigos; la casa sobre la roca.','El siervo del centurión; el hijo de la viuda; la mujer perdonada.','El sembrador; calma la tempestad; resucita a la hija de Jairo.','Envía a los doce; Pedro confiesa al Cristo; seguir sin mirar atrás.','Envía a los setenta; el buen samaritano; Marta y María.','El Padre nuestro; pedid, buscad, llamad.','No temáis; el rico insensato; buscad el reino de Dios.','Arrepentíos; la puerta estrecha; lamento por Jerusalén.','El gran banquete; el precio de seguir a Jesús.','La oveja perdida, la moneda perdida y el hijo pródigo.','El mayordomo infiel; el rico y Lázaro.','Perdonar; la fe; los diez leprosos.','Orar siempre sin desmayar; el fariseo y el publicano; el joven rico.','Zaqueo; las minas; entrada en Jerusalén.','La autoridad de Jesús; dad a César lo que es de César.','La ofrenda de la viuda; señales del fin.','Última cena, Getsemaní, arresto y negación de Pedro.','Crucifixión: «Padre, perdónalos»; el ladrón en la cruz.','Resucitado: el camino de Emaús y la ascensión.']],
+ ['Juan', ['El Verbo se hizo carne; el Cordero de Dios; primeros discípulos.','Las bodas de Caná; Jesús purifica el templo.','Nicodemo: nacer de nuevo; «De tal manera amó Dios al mundo».','La samaritana y el agua viva; sana al hijo de un oficial.','Sana a un paralítico en Betesda; el Hijo hace las obras del Padre.','Alimenta a cinco mil; «Yo soy el pan de vida».','En la fiesta de los tabernáculos: ríos de agua viva.','La mujer adúltera; «Yo soy la luz del mundo»; la verdad os hará libres.','Jesús da la vista a un ciego de nacimiento.','«Yo soy el buen pastor».','Resurrección de Lázaro: «Yo soy la resurrección y la vida».','María unge a Jesús; entrada en Jerusalén; el grano de trigo que muere.','Jesús lava los pies a los discípulos; el mandamiento nuevo.','«Yo soy el camino, la verdad y la vida»; la promesa del Espíritu.','«Yo soy la vid verdadera»: permaneced en mí.','La obra del Espíritu; «Confiad, yo he vencido al mundo».','Jesús ora por los suyos.','Arresto, negación de Pedro y Jesús ante Pilato.','Crucifixión: «Consumado es».','La tumba vacía; Jesús se aparece a María y a Tomás.','Pedro restaurado: «¿Me amas? Apacienta mis ovejas».']],
+ ['Hechos', ['Ascensión de Jesús; Matías ocupa el lugar de Judas.','Pentecostés: el Espíritu Santo, el sermón de Pedro y la primera iglesia.','Pedro sana a un cojo en la puerta del templo.','Pedro y Juan ante el concilio: no podemos dejar de hablar.','Ananías y Safira; los apóstoles, encarcelados y liberados.','Eligen a siete servidores; Esteban es arrestado.','Discurso y martirio de Esteban.','Felipe en Samaria y el etíope.','Conversión de Saulo en el camino de Damasco.','Pedro y Cornelio: el evangelio llega a los gentiles.','La iglesia de Antioquía: allí los llamaron cristianos.','Un ángel libera a Pedro de la cárcel.','Primer viaje misionero de Pablo y Bernabé.','Pablo y Bernabé en Iconio, Listra y Derbe.','El concilio de Jerusalén: salvos por la gracia.','Timoteo, Lidia y el carcelero de Filipos.','Tesalónica, Berea y Pablo en el Areópago de Atenas.','Pablo en Corinto con Aquila y Priscila.','Pablo en Éfeso: el alboroto de los plateros.','Pablo se despide de los ancianos de Éfeso.','Pablo llega a Jerusalén y lo arrestan en el templo.','Pablo cuenta su conversión ante la multitud.','Pablo ante el concilio; un complot para matarlo.','Pablo ante el gobernador Félix.','Pablo ante Festo apela a César.','Pablo ante el rey Agripa.','Viaje a Roma y naufragio.','Pablo en Malta y en Roma, predicando con libertad.']],
+ ['Romanos', ['No me avergüenzo del evangelio; la humanidad sin Dios.','El juicio justo de Dios.','Todos pecaron; justificados gratuitamente por su gracia.','Abraham, justificado por la fe.','Paz con Dios: Cristo murió por nosotros siendo aún pecadores.','Muertos al pecado, vivos para Dios.','La lucha interior: no hago lo que quiero.','Ninguna condenación; la vida en el Espíritu; más que vencedores.','La soberanía de Dios e Israel.','Si confiesas que Jesús es el Señor, serás salvo.','La profundidad de la sabiduría de Dios.','Sacrificio vivo; no os conforméis a este siglo.','Vestíos del Señor Jesucristo.','No juzgues al hermano débil.','Soportaos los unos a los otros.','Saludos finales.']],
+ ['1 Corintios', ['Divisiones en la iglesia; la locura de la cruz.','La sabiduría de Dios revelada por el Espíritu.','Colaboradores de Dios; sois templo de Dios.','Servidores de Cristo.','Limpiaos de la vieja levadura.','Huid de la fornicación: vuestro cuerpo es templo del Espíritu Santo.','El matrimonio y la soltería.','No ser tropiezo para el hermano.','Corred para ganar: golpeo mi cuerpo y lo pongo en servidumbre.','Dios da la salida en la tentación.','La cena del Señor.','Un cuerpo, muchos miembros: los dones del Espíritu.','El amor: sin amor nada soy.','Todo con orden en la iglesia.','La resurrección de Cristo y la nuestra.','Velad, estad firmes, portaos varonilmente.']],
+ ['2 Corintios', ['El Dios de toda consolación.','Perdonar y consolar al que ha caído.','Transformados por el Espíritu de gloria en gloria.','Tesoro en vasos de barro: atribulados, pero no angustiados.','Nueva criatura; embajadores de Cristo.','Ahora es el día de salvación.','La tristeza que lleva al arrepentimiento.','La generosidad de las iglesias de Macedonia.','Dios ama al dador alegre.','Llevar cautivo todo pensamiento a la obediencia a Cristo.','Pablo defiende su ministerio y cuenta sus sufrimientos.','El aguijón en la carne: bástate mi gracia.','Examinaos a vosotros mismos.']],
+ ['Gálatas', ['No hay otro evangelio.','Con Cristo estoy juntamente crucificado.','Todos sois uno en Cristo Jesús.','Hijos y no esclavos: ¡Abba, Padre!','Libertad en Cristo; las obras de la carne y el fruto del Espíritu.','Llevad las cargas los unos de los otros; lo que se siembra se siega.']],
+ ['Efesios', ['Bendecidos con toda bendición espiritual en Cristo.','Salvos por gracia por medio de la fe.','El amor de Cristo, que excede a todo conocimiento.','Despojaos del viejo hombre y vestíos del nuevo.','Andad como hijos de luz; maridos y mujeres.','Fortaleceos en el Señor: la armadura de Dios.']],
+ ['Filipenses', ['Para mí el vivir es Cristo.','La humildad de Cristo.','Prosigo a la meta.','Por nada estéis afanosos; todo lo puedo en Cristo.']],
+ ['Colosenses', ['La supremacía de Cristo.','Arraigados y sobreedificados en él.','Buscad las cosas de arriba.','Perseverad en la oración.']],
+ ['1 Tesalonicenses', ['Fe, amor y esperanza.','Pablo, como un padre con sus hijos.','Timoteo trae buenas noticias.','La voluntad de Dios es vuestra santificación; la venida del Señor.','Orad sin cesar; dad gracias en todo.']],
+ ['2 Tesalonicenses', ['El justo juicio de Dios.','Estad firmes.','Si alguno no quiere trabajar, que tampoco coma.']],
+ ['1 Timoteo', ['Pablo, el primero de los pecadores, alcanzado por la misericordia.','Un solo mediador: Jesucristo hombre.','Requisitos de los obispos y diáconos.','Ejercítate para la piedad; sé ejemplo.','Consejos para la iglesia.','Pelea la buena batalla de la fe.']],
+ ['2 Timoteo', ['No nos ha dado Dios espíritu de cobardía.','Buen soldado de Jesucristo; huye de las pasiones juveniles.','Toda la Escritura es inspirada por Dios.','He peleado la buena batalla.']],
+ ['Tito', ['Requisitos de los ancianos.','La gracia nos enseña a vivir sobria, justa y piadosamente.','Salvos por su misericordia.']],
+ ['Filemón', ['Pablo intercede por Onésimo, ahora hermano amado.']],
+ ['Hebreos', ['El Hijo, superior a los ángeles.','Una salvación tan grande.','No endurezcáis vuestros corazones.','La palabra viva; acerquémonos al trono de la gracia.','Jesús, sumo sacerdote.','Avanzad hacia la madurez.','Sacerdote según el orden de Melquisedec.','Un pacto mejor.','Cristo, ofrecido una vez para siempre.','No dejemos de congregarnos.','Los héroes de la fe.','Corramos con paciencia la carrera; la disciplina del Padre.','Jesucristo es el mismo ayer, y hoy, y por los siglos.']],
+ ['Santiago', ['Gozo en las pruebas; sed hacedores de la palabra.','La fe sin obras está muerta.','El poder de la lengua.','Someteos a Dios; resistid al diablo.','La oración del justo puede mucho.']],
+ ['1 Pedro', ['Sed santos en toda vuestra manera de vivir.','Piedras vivas; el ejemplo de Cristo.','Sufrir por hacer el bien.','Armaos del mismo pensamiento; el fuego de la prueba.','Echad toda vuestra ansiedad sobre él; el adversario anda como león rugiente.']],
+ ['2 Pedro', ['Añadid a vuestra fe virtud, conocimiento y dominio propio.','Falsos maestros.','Creced en la gracia.']],
+ ['1 Juan', ['Dios es luz; si confesamos nuestros pecados, él es fiel para perdonar.','Jesucristo el justo, nuestro abogado; no améis al mundo.','Hijos de Dios: amemos de hecho y en verdad.','Dios es amor; el perfecto amor echa fuera el temor.','La victoria que vence al mundo: nuestra fe.']],
+ ['2 Juan', ['Andad en la verdad y en el amor.']],
+ ['3 Juan', ['Colaboradores de la verdad.']],
+ ['Judas', ['Contended ardientemente por la fe.']],
+ ['Apocalipsis', ['Visión de Cristo glorificado.','Cartas a Éfeso, Esmirna, Pérgamo y Tiatira.','Cartas a Sardis, Filadelfia y Laodicea: «Yo estoy a la puerta y llamo».','El trono de Dios.','El Cordero, digno de abrir el libro.','Los seis primeros sellos.','La gran multitud vestida de blanco.','El séptimo sello y las primeras trompetas.','La quinta y la sexta trompeta.','El ángel y el librito.','Los dos testigos; la séptima trompeta.','La mujer, el dragón y la victoria por la sangre del Cordero.','Las dos bestias.','El Cordero en el monte de Sion.','El cántico del Cordero.','Las siete copas.','La gran ramera.','La caída de Babilonia.','Las bodas del Cordero; el jinete del caballo blanco.','El juicio final.','Cielo nuevo y tierra nueva: «Yo hago nuevas todas las cosas».','«Ciertamente vengo en breve».']]
 ];
+const NTC = NT.flatMap(([b, cs]) => cs.map((t, k) => ({b, c:k + 1, t})));
+const ntRef = x => x.b + ' ' + x.c;
+const ntUrl = x => 'https://www.biblegateway.com/passage/?search=' + encodeURIComponent(ntRef(x)) + '&version=RVR1960';
 const VS = [
  ['Así que, yo de esta manera corro, no como a la ventura; de esta manera peleo, no como quien golpea el aire.','1 Corintios 9:26','f'],
  ['Sino que golpeo mi cuerpo, y lo pongo en servidumbre, no sea que habiendo sido heraldo para otros, yo mismo venga a ser eliminado.','1 Corintios 9:27','d'],
- ['Bendito sea Jehová, mi roca, quien adiestra mis manos para la batalla, y mis dedos para la guerra.','Salmos 144:1','f'],
+ ['Vestíos de toda la armadura de Dios, para que podáis estar firmes contra las asechanzas del diablo.','Efesios 6:11','f'],
  ['No os ha sobrevenido ninguna tentación que no sea humana; pero fiel es Dios, que no os dejará ser tentados más de lo que podéis resistir, sino que dará también juntamente con la tentación la salida, para que podáis soportar.','1 Corintios 10:13','p'],
- ['Sobre toda cosa guardada, guarda tu corazón; porque de él mana la vida.','Proverbios 4:23','p'],
- ['¿Con qué limpiará el joven su camino? Con guardar tu palabra.','Salmos 119:9','p'],
- ['Hice pacto con mis ojos; ¿cómo, pues, había yo de mirar a una virgen?','Job 31:1','p'],
+ ['Huid de la fornicación. Cualquier otro pecado que el hombre cometa, está fuera del cuerpo; mas el que fornica, contra su propio cuerpo peca.','1 Corintios 6:18','p'],
+ ['¿O ignoráis que vuestro cuerpo es templo del Espíritu Santo, el cual está en vosotros, el cual tenéis de Dios, y que no sois vuestros? Porque habéis sido comprados por precio; glorificad, pues, a Dios en vuestro cuerpo y en vuestro espíritu, los cuales son de Dios.','1 Corintios 6:19-20','p'],
+ ['Pero yo os digo que cualquiera que mira a una mujer para codiciarla, ya adulteró con ella en su corazón.','Mateo 5:28','p'],
  ['Huye también de las pasiones juveniles, y sigue la justicia, la fe, el amor y la paz, con los que de corazón limpio invocan al Señor.','2 Timoteo 2:22','p'],
  ['Velad y orad, para que no entréis en tentación; el espíritu a la verdad está dispuesto, pero la carne es débil.','Mateo 26:41','p'],
  ['Someteos, pues, a Dios; resistid al diablo, y huirá de vosotros.','Santiago 4:7','p'],
  ['Digo, pues: Andad en el Espíritu, y no satisfagáis los deseos de la carne.','Gálatas 5:16','p'],
  ['Bienaventurados los de limpio corazón, porque ellos verán a Dios.','Mateo 5:8','p'],
- ['Crea en mí, oh Dios, un corazón limpio, y renueva un espíritu recto dentro de mí.','Salmos 51:10','p'],
+ ['Vestíos del Señor Jesucristo, y no proveáis para los deseos de la carne.','Romanos 13:14','p'],
  ['Pues la voluntad de Dios es vuestra santificación; que os apartéis de fornicación.','1 Tesalonicenses 4:3','p'],
+ ['Por lo demás, hermanos, todo lo que es verdadero, todo lo honesto, todo lo justo, todo lo puro, todo lo amable, todo lo que es de buen nombre; si hay virtud alguna, si algo digno de alabanza, en esto pensad.','Filipenses 4:8','p'],
  ['Porque no nos ha dado Dios espíritu de cobardía, sino de poder, de amor y de dominio propio.','2 Timoteo 1:7','d'],
- ['Como ciudad derribada y sin muro es el hombre cuyo espíritu no tiene rienda.','Proverbios 25:28','d'],
- ['Mejor es el que tarda en airarse que el fuerte; y el que se enseñorea de su espíritu, que el que toma una ciudad.','Proverbios 16:32','d'],
+ ['Mas el fruto del Espíritu es amor, gozo, paz, paciencia, benignidad, bondad, fe, mansedumbre, templanza; contra tales cosas no hay ley.','Gálatas 5:22-23','d'],
+ ['Todo aquel que lucha, de todo se abstiene; ellos, a la verdad, para recibir una corona corruptible, pero nosotros, una incorruptible.','1 Corintios 9:25','d'],
  ['Es verdad que ninguna disciplina al presente parece ser causa de gozo, sino de tristeza; pero después da fruto apacible de justicia a los que en ella han sido ejercitados.','Hebreos 12:11','d'],
  ['No os conforméis a este siglo, sino transformaos por medio de la renovación de vuestro entendimiento, para que comprobéis cuál sea la buena voluntad de Dios, agradable y perfecta.','Romanos 12:2','d'],
+ ['Porque el ejercicio corporal para poco es provechoso, pero la piedad para todo aprovecha, pues tiene promesa de esta vida presente, y de la venidera.','1 Timoteo 4:8','d'],
  ['Todo lo puedo en Cristo que me fortalece.','Filipenses 4:13','f'],
- ['Mira que te mando que te esfuerces y seas valiente; no temas ni desmayes, porque Jehová tu Dios estará contigo en dondequiera que vayas.','Josué 1:9','f'],
- ['Pero los que esperan a Jehová tendrán nuevas fuerzas; levantarán alas como las águilas; correrán, y no se cansarán; caminarán, y no se fatigarán.','Isaías 40:31','f'],
+ ['Velad, estad firmes en la fe; portaos varonilmente, y esforzaos.','1 Corintios 16:13','f'],
+ ['Y me ha dicho: Bástate mi gracia; porque mi poder se perfecciona en la debilidad. Por tanto, de buena gana me gloriaré más bien en mis debilidades, para que repose sobre mí el poder de Cristo.','2 Corintios 12:9','f'],
  ['Por lo demás, hermanos míos, fortaleceos en el Señor, y en el poder de su fuerza.','Efesios 6:10','f'],
- ['El caballo se alista para el día de la batalla; mas Jehová es el que da la victoria.','Proverbios 21:31','f'],
- ['Hierro con hierro se aguza; y así el hombre aguza el rostro de su amigo.','Proverbios 27:17','f'],
+ ['Tú, pues, sufre penalidades como buen soldado de Jesucristo.','2 Timoteo 2:3','f'],
  ['He peleado la buena batalla, he acabado la carrera, he guardado la fe.','2 Timoteo 4:7','f'],
  ['Antes, en todas estas cosas somos más que vencedores por medio de aquel que nos amó.','Romanos 8:37','f'],
- ['Porque siete veces cae el justo, y vuelve a levantarse.','Proverbios 24:16','g'],
+ ['Ahora, pues, ninguna condenación hay para los que están en Cristo Jesús, los que no andan conforme a la carne, sino conforme al Espíritu.','Romanos 8:1','g'],
  ['Si confesamos nuestros pecados, él es fiel y justo para perdonar nuestros pecados, y limpiarnos de toda maldad.','1 Juan 1:9','g'],
- ['Por la misericordia de Jehová no hemos sido consumidos, porque nunca decayeron sus misericordias. Nuevas son cada mañana; grande es tu fidelidad.','Lamentaciones 3:22-23','g']
+ ['De modo que si alguno está en Cristo, nueva criatura es; las cosas viejas pasaron; he aquí todas son hechas nuevas.','2 Corintios 5:17','g'],
+ ['Hermanos, yo mismo no pretendo haberlo ya alcanzado; pero una cosa hago: olvidando ciertamente lo que queda atrás, y extendiéndome a lo que está delante, prosigo a la meta, al premio del supremo llamamiento de Dios en Cristo Jesús.','Filipenses 3:13-14','g'],
+ ['Porque no tenemos un sumo sacerdote que no pueda compadecerse de nuestras debilidades, sino uno que fue tentado en todo según nuestra semejanza, pero sin pecado. Acerquémonos, pues, confiadamente al trono de la gracia, para alcanzar misericordia y hallar gracia para el oportuno socorro.','Hebreos 4:15-16','g']
 ];
 const BELTS = [
  {d:0, n:'Blanco', c:'#ecebe6'},{d:3, n:'Amarillo', c:'#e3c23a'},{d:7, n:'Naranja', c:'#e07a26'},{d:14, n:'Verde', c:'#3f8f4a'},
@@ -808,21 +810,21 @@ const TRIG = ['Aburrimiento','Soledad','Estrés','Cansancio','Redes sociales','E
 const KIND = {p:'Pornografía', m:'Masturbación', a:'Las dos'};
 const PRAY = {
  m:{t:'Oración de la mañana', s:[
-  ['Quietud','Apaga el ruido y respira despacio. Estás delante de Dios, que te ve y te quiere.'],
-  ['Adoración','Alábale por quién es: fiel, santo, fuerte. «Bendito sea Jehová, mi roca, quien adiestra mis manos para la batalla» (Salmos 144:1).'],
+  ['Quietud','Apaga el ruido y respira despacio. Por Jesucristo estás delante de tu Padre, que te ve y te quiere.'],
+  ['Adoración','Alábale por quién es: fiel, santo, fuerte. «Señor, digno eres de recibir la gloria y la honra y el poder» (Apocalipsis 4:11).'],
   ['Confesión','Sé honesto y nombra lo que has hecho mal, sin excusas. Él es fiel y justo para perdonar (1 Juan 1:9).'],
   ['Gratitud','Da gracias por tres cosas concretas: una persona, algo de tu cuerpo, algo de hoy.'],
   ['Petición','Pide pureza para hoy, fuerza y humildad para entrenar, sabiduría para tus decisiones. Reza por tu familia y por alguien que lo necesite.'],
   ['Padre nuestro','Padre nuestro que estás en los cielos, santificado sea tu nombre. Venga tu reino. Hágase tu voluntad, como en el cielo, así también en la tierra. El pan nuestro de cada día, dánoslo hoy. Y perdónanos nuestras deudas, como también nosotros perdonamos a nuestros deudores. Y no nos metas en tentación, mas líbranos del mal. Amén.', 1],
-  ['Entrega','Señor, hoy te entrego mi cuerpo, mis ojos y mi tiempo. Que todo lo que haga sea para ti. Amén.', 1]]},
+  ['Entrega','Señor Jesús, hoy te entrego mi cuerpo, mis ojos y mi tiempo. Lléname de tu Espíritu, y que todo lo que haga sea para ti. Amén.', 1]]},
  n:{t:'Oración de la noche', s:[
   ['Quietud','Deja el móvil lejos. Respira y ponte delante de Dios.'],
   ['Gratitud','¿Qué ha ido bien hoy? Da gracias por cada cosa.'],
   ['Examen','¿Dónde he vencido hoy? ¿Dónde he fallado? ¿Qué lo provocó? Míralo sin miedo y sin excusas.'],
-  ['Perdón','Confiesa lo que haya que confesar y recibe el perdón. Nuevas son sus misericordias cada mañana (Lamentaciones 3:22-23).'],
+  ['Perdón','Confiesa lo que haya que confesar y recibe el perdón de Cristo: ninguna condenación hay para los que están en Cristo Jesús (Romanos 8:1).'],
   ['Mañana','Elige una sola cosa que harás mejor mañana.'],
   ['Padre nuestro','Padre nuestro que estás en los cielos, santificado sea tu nombre. Venga tu reino. Hágase tu voluntad, como en el cielo, así también en la tierra. El pan nuestro de cada día, dánoslo hoy. Y perdónanos nuestras deudas, como también nosotros perdonamos a nuestros deudores. Y no nos metas en tentación, mas líbranos del mal. Amén.', 1],
-  ['Descanso','«En paz me acostaré, y asimismo dormiré; porque solo tú, Jehová, me haces vivir confiado» (Salmos 4:8).', 1]]}
+  ['Descanso','«Venid a mí todos los que estáis trabajados y cargados, y yo os haré descansar» (Mateo 11:28).', 1]]}
 };
 
 /* ---------- App instalable y sin conexión ---------- */
@@ -846,9 +848,9 @@ function installPanel() {
 /* ---------- Datos ---------- */
 const KEY = 'guerrero.v1';
 const blank = () => ({v:1, t:0, days:{}, pure:{start:null, best:0, falls:[], wins:[]}, habits:HDEF.slice(), custom:[], reasons:[], rx:[],
- shadow:{mode:'kick', lvl:'m', rounds:3, work:180, rest:60, focus:'mix', voice:true}, back:null, op:null, kst:2, hop:[], rts:{}});
+ shadow:{mode:'kick', lvl:'m', rounds:3, work:180, rest:60, focus:'mix', voice:true}, back:null, op:null, kst:2, hop:[], rts:{}, ntFrom:null, ntOff:0});
 function fix(o) {
- const b = blank(); if (!o || typeof o !== 'object') return b;
+ const b = blank(); if (!o || typeof o !== 'object') o = {};
  const r = Object.assign(b, o);
  r.pure = Object.assign(blank().pure, o.pure || {});
  r.shadow = Object.assign(blank().shadow, o.shadow || {});
@@ -860,9 +862,12 @@ function fix(o) {
  if (![1, 2, 3, 4].includes(r.kst)) r.kst = 2;
  if (!Array.isArray(r.hop)) r.hop = [];
  if (!r.rts || typeof r.rts !== 'object') r.rts = {};
+ // Paso de Proverbios al Nuevo Testamento: se empieza por Mateo 1 el primer día sin lectura marcada
+ if (!/^\d{4}-\d{2}-\d{2}$/.test(r.ntFrom || '')) { const t = r.days[TODAY]; r.ntFrom = t && t.f && t.f.pr ? ymd(addDays(parse(TODAY), 1)) : TODAY; }
+ if (!Number.isInteger(r.ntOff)) r.ntOff = 0;
  return r;
 }
-function loadLocal() { try { const s = localStorage.getItem(KEY); if (s) return fix(JSON.parse(s)); } catch (e) {} return blank(); }
+function loadLocal() { try { const s = localStorage.getItem(KEY); if (s) return fix(JSON.parse(s)); } catch (e) {} return fix(null); }
 let db = loadLocal();
 function saveLocal() { try { localStorage.setItem(KEY, JSON.stringify(db)); } catch (e) {} }
 let cloud = null, writing = false, again = false, pushT = 0;
@@ -912,7 +917,10 @@ function day(d, make) {
  for (const k of ['c','m','f','h']) if (!r[k]) r[k] = {};
  return r;
 }
-const chap = d => parse(d).getDate();
+// Nuevo Testamento: un capítulo cada día que marcas la lectura, en orden de Mateo a Apocalipsis
+const ntRead = d => { let n = 0; for (const k in db.days) if (k >= db.ntFrom && k < d && db.days[k].f && db.days[k].f.pr) n++; return n; };
+const ntIdx = d => (((db.ntOff + ntRead(d)) % NTC.length) + NTC.length) % NTC.length;
+const ntOf = d => NTC[ntIdx(d)];
 const activeHabits = () => db.habits.map(id => HAB.find(h => h.id === id) || db.custom.find(h => h.id === id)).filter(Boolean);
 function minutesOf(r, only) {
  const ids = new Set([...Object.keys(r.c || {}), ...Object.keys(r.m || {})]);
@@ -945,7 +953,7 @@ function itemsFor(d) {
  if (pv && !pd.includes(pv)) out.push({g:'c', id:pv, n:D[pv].n, meta:'Prevención de rodilla · ' + D[pv].dose, done:!!r.c[pv], drill:1, i:'i-shield'});
  const bp = BPLAN[dow];
  if (bp) out.push({g:'b', id:BL[bp].id, n:'Blindaje de ' + BL[bp].n.toLowerCase(), meta:'Nivel ' + blLvl(bp).l + ' · unos ' + blMin(bp) + ' min guiados', done:!!r.c[BL[bp].id], bl:bp, i:'i-fist'});
- FAITH.forEach(f => out.push({g:'f', id:f.id, n: f.id === 'pr' ? 'Proverbios ' + chap(d) : f.n, meta: f.id === 'pr' ? 'El capítulo del día' : '', done:!!r.f[f.id], i:f.i}));
+ FAITH.forEach(f => out.push({g:'f', id:f.id, n: f.id === 'pr' ? 'Nuevo Testamento · ' + ntRef(ntOf(d)) : f.n, meta: f.id === 'pr' ? ntOf(d).t : '', done:!!r.f[f.id], i:f.i}));
  if (db.pure.start != null) out.push({g:'f', id:'pure', n:'Día limpio', meta: fallOn(d) ? 'Hoy has caído: vuelve a levantarte' : 'Sin pornografía ni masturbación', done:pureOk(d), auto:1, i:'i-shield'});
  activeHabits().forEach(h => out.push({g:'h', id:h.id, n:h.n, done:!!r.h[h.id], i:h.i || 'i-shield'}));
  return out;
@@ -1228,7 +1236,7 @@ function renderFe() {
  const best = Math.max(db.pure.best || 0, pd ? pd.ms : 0), bestD = Math.floor(best / DAYMS);
  const wins = db.pure.wins.length, now = new Date(), ym = TODAY.slice(0, 8), dim = new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate();
  const fItems = itemsFor(TODAY).filter(i => i.g === 'f'), hItems = itemsFor(TODAY).filter(i => i.g === 'h');
- const ch = chap(TODAY);
+ const ni = ntIdx(TODAY), nc = NTC[ni];
  $('v-fe').innerHTML = `<header class="hero hf"><div class="in">${brand()}
   <div class="fgrid"><div>${crossSVG()}</div><div class="cnt">
    ${pd ? `<span class="u">Limpio</span><b data-live="pd">${pd.d}</b><div class="sub"><span data-live="ph">${plural(pd.d, 'día', 'días')} y ${pd.h} h ${pd.m} min</span><br>Mejor racha: ${bestD} ${plural(bestD, 'día', 'días')}<br>Batallas ganadas: ${wins}</div>`
@@ -1243,11 +1251,12 @@ function renderFe() {
   <div class="list">${fItems.map(itemRow).join('')}</div>
   <h2 class="sh">Oración guiada</h2>
   <div class="row"><button class="btn" data-a="pray" data-k="m">${ico('i-sun')}Mañana</button><button class="btn" data-a="pray" data-k="n">${ico('i-moon')}Noche</button></div>
-  <h2 class="sh">Proverbios del día</h2>
-  <div class="prov"><span class="sh-k">Un capítulo por día del mes</span><h3>Proverbios ${ch}</h3><p>${esc(PROV[ch - 1])}</p>
-   <div class="row"><a class="btn" href="https://www.biblegateway.com/passage/?search=Proverbios+${ch}&amp;version=RVR1960" target="_blank" rel="noopener">${ico('i-link')}Leer el capítulo</a>
+  <h2 class="sh">Nuevo Testamento <small><button class="chip" data-a="ntPick">Cambiar</button></small></h2>
+  <div class="prov"><span class="sh-k">Capítulo ${ni + 1} de ${NTC.length} · uno al día</span><h3>${esc(ntRef(nc))}</h3><p>${esc(nc.t)}</p>
+   <div class="lvl" style="margin:-4px 0 14px"><i style="width:${(ni + (r.f.pr ? 1 : 0)) / NTC.length * 100}%"></i></div>
+   <div class="row"><a class="btn" href="${esc(ntUrl(nc))}" target="_blank" rel="noopener">${ico('i-link')}Leer el capítulo</a>
    <button class="btn ${r.f.pr ? 'ghost' : 'red'}" data-a="tog" data-g="f" data-id="pr">${ico('i-check')}${r.f.pr ? 'Leído' : 'Marcar leído'}</button></div>
-   <div class="dots" aria-label="Capítulos leídos este mes">${Array.from({length:dim}, (_, k) => { const ds = ym + pad(k + 1); return `<i class="${db.days[ds] && db.days[ds].f && db.days[ds].f.pr ? 'on' : ''}${ds === TODAY ? ' td' : ''}">${k + 1}</i>`; }).join('')}</div>
+   <div class="dots" aria-label="Días de lectura este mes">${Array.from({length:dim}, (_, k) => { const ds = ym + pad(k + 1); return `<i class="${db.days[ds] && db.days[ds].f && db.days[ds].f.pr ? 'on' : ''}${ds === TODAY ? ' td' : ''}">${k + 1}</i>`; }).join('')}</div>
   </div>
   <h2 class="sh">Disciplina <small><button class="chip" data-a="habEdit">Editar</button></small></h2>
   <div class="list">${hItems.length ? hItems.map(itemRow).join('') : '<p class="empty">Sin hábitos. Pulsa Editar para elegirlos.</p>'}</div>
@@ -1257,7 +1266,7 @@ function renderFe() {
   <form class="add" id="rForm"><input id="rIn" maxlength="90" placeholder="Añadir un motivo" autocomplete="off"><button class="btn red" type="submit" aria-label="Añadir">${ico('i-plus')}</button></form>
   <h2 class="sh">Versículos para la batalla</h2>
   ${[['p','Pureza'],['d','Disciplina'],['f','Fuerza'],['g','Si has caído']].map(([k, t]) => `<details class="vs" style="margin-bottom:8px"><summary>${t}</summary>${VS.filter(v => v[2] === k).map(v => `<p>${esc(v[0])}</p><cite>${esc(v[1])}</cite>`).join('')}</details>`).join('')}
-  <p class="note">Versículos de la Reina-Valera 1960. Los resúmenes de Proverbios son orientativos: lee el capítulo entero.</p>
+  <p class="note">Todos los textos son del Nuevo Testamento (Reina-Valera 1960). Cada día que marcas la lectura avanzas un capítulo, de Mateo a Apocalipsis; el resumen es orientativo: lee el capítulo entero.</p>
  </div>`;
  const f = $('rForm');
  if (f) f.addEventListener('submit', e => { e.preventDefault(); const v = $('rIn').value.trim(); if (!v) return; db.reasons.push(v.slice(0, 90)); save(); renderFe(); toast('Motivo guardado'); });
@@ -1574,7 +1583,7 @@ let FK = 'a', FG = null;
 function fallSheet() {
  FK = 'a'; FG = null;
  const draw = () => sheet(`<span class="sh-k">Sin vergüenza, con verdad</span><h3>He caído</h3>
-  <div class="verse" style="margin-top:12px"><p>Porque siete veces cae el justo, y vuelve a levantarse.</p><cite>Proverbios 24:16</cite></div>
+  <div class="verse" style="margin-top:12px"><p>Ahora, pues, ninguna condenación hay para los que están en Cristo Jesús.</p><cite>Romanos 8:1</cite></div>
   <span class="lbl">¿Qué ha pasado?</span><div class="chips">${Object.entries(KIND).map(([k, t]) => `<button class="chip${FK === k ? ' on' : ''}" data-a="fk" data-k="${k}">${t}</button>`).join('')}</div>
   <span class="lbl">¿Qué lo provocó?</span><div class="chips">${TRIG.map(t => `<button class="chip${FG === t ? ' on' : ''}" data-a="fg" data-k="${esc(t)}">${esc(t)}</button>`).join('')}</div>
   <p class="muted" style="margin-top:16px">Confiésalo a Dios ahora: «Si confesamos nuestros pecados, él es fiel y justo para perdonar» (1 Juan 1:9). Tu mejor racha se guarda; el cinturón vuelve a empezar.</p>
@@ -1624,6 +1633,13 @@ function rtsSheet() {
   <div class="list">${RTS.map(row).join('')}</div>
   <div class="acts">${n === t && db.kst < 4 ? `<button class="btn red wide" data-a="kst" data-v="4">${ico('i-check')}Tengo el alta: plan completo</button>` : ''}<button class="btn ghost wide" data-a="close">Cerrar</button></div>`);
  $('sheet').querySelector('.sh-card').scrollTop = sc;
+}
+let NTB = null;
+function ntSheet() {
+ const cur = NTC[ntIdx(TODAY)], b = NTB || cur.b, bk = NT.find(x => x[0] === b);
+ sheet(`<span class="sh-k">Nuevo Testamento</span><h3>¿Por dónde vas?</h3><p class="muted">Elige el capítulo que te toca leer hoy. Desde ahí avanzas uno cada día que marques la lectura.</p>
+  <span class="lbl">Libro</span><div class="chips">${NT.map(([n]) => `<button class="chip${n === b ? ' on' : ''}" data-a="ntBook" data-k="${esc(n)}">${esc(n)}</button>`).join('')}</div>
+  <span class="lbl">Capítulo de ${esc(b)}</span><div class="chips">${bk[1].map((t, k) => `<button class="chip${cur.b === b && cur.c === k + 1 ? ' on' : ''}" data-a="ntSet" data-k="${esc(b)}" data-v="${k + 1}">${k + 1}</button>`).join('')}</div>`, () => { NTB = null; });
 }
 function backSheet() {
  const now = new Date(), y = now.getMonth() >= 2 ? now.getFullYear() + 1 : now.getFullYear();
@@ -1720,6 +1736,9 @@ const ACT = {
  pp: b => { PS.i = Math.max(0, Math.min(PRAY[PS.k].s.length - 1, PS.i + +b.dataset.k)); praySheet(PS.k); },
  pdone: () => { const id = PS.k === 'm' ? 'om' : 'on', r = day(TODAY, true); if (!r.f[id]) toggle('f', id); closeSheet(); render(); toast('Amén. Oración marcada.'); },
  back: backSheet,
+ ntPick: () => { NTB = null; ntSheet(); },
+ ntBook: b => { NTB = b.dataset.k; ntSheet(); },
+ ntSet: b => { const k = NTC.findIndex(x => x.b === b.dataset.k && x.c === +b.dataset.v); if (k < 0) return; db.ntOff = k - ntRead(TODAY); save(); closeSheet(); render(); toast('Hoy toca ' + ntRef(NTC[k])); },
  backQuick: b => { db.back = b.dataset.v; save(); closeSheet(); render(); toast('Fecha guardada. A por marzo.'); },
  kst: b => { const v = +b.dataset.v; if (!(v >= 1 && v <= 4)) return; db.kst = v; save(); if (!$('sheet').hidden) closeSheet(); render();
   toast(v === 4 ? (rtsCount()[0] < rtsCount()[1] ? 'Plan completo. Repasa con tu fisio la lista del alta.' : 'Plan completo. A por todas, con cabeza.') : 'Rodilla en etapa ' + v + ': ' + KST[v - 1][0].toLowerCase()); },
